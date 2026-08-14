@@ -376,6 +376,11 @@
         color: #f97316;
       }
 
+      .category-other {
+        background: rgba(189, 189, 189, 0.2);
+        color: #bdbdbd;
+      }
+
       .tech-toggle-icon {
         color: #64748b;
         font-size: 1.2rem;
@@ -475,6 +480,18 @@
         color: #cbd5e1;
         font-size: 0.95rem;
         line-height: 1.8;
+      }
+
+      .experience-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+        margin-bottom: 4px;
+      }
+
+      .experience-tags .category-label {
+        margin-bottom: 0;
       }
 
       footer {
@@ -590,16 +607,22 @@
         border-color: #ffffff;
       }
 
-      .icon.twitter:hover {
-        background: #1da1f2;
-        color: white;
-        border-color: #1da1f2;
-      }
-
-      .icon.email:hover {
+      .icon.youtube:hover {
         background: #ea4335;
         color: white;
         border-color: #ea4335;
+      }
+
+      .icon.link:hover {
+        background: #56AE8C;
+        color: white;
+        border-color: #56AE8C;
+      }
+
+      .icon.email:hover {
+        background: #56AE8C;
+        color: white;
+        border-color: #56AE8C;
       }
       .icon:hover {
         transform: translateY(-3px);
@@ -659,11 +682,17 @@
       }
       /* TYPING TEXT */
       .typing {
-        font-family: monospace;
-        color: #41ba96;
-        font-size: 1.2rem;
+        display: block;
+        width: 100%;
         min-height: 1.5em;
-        margin-bottom: 10px;
+        height: 1.5em;
+        margin: 0 0 10px;
+        overflow: hidden;
+        color: #41ba96;
+        font-family: monospace;
+        font-size: 1.2rem;
+        line-height: 1.5;
+        white-space: nowrap;
       }
 
       /* ICON NEON EFFECT */
@@ -691,13 +720,18 @@
         opacity: 1;
       }
 
-      .icon.twitter:hover::after {
-        box-shadow: 0 0 15px #1da1f2;
+      .icon.youtube:hover::after {
+        box-shadow: 0 0 15px #ea4335;
+        opacity: 1;
+      }
+
+      .icon.link:hover::after {
+        box-shadow: 0 0 15px #56AE8C;
         opacity: 1;
       }
 
       .icon.email:hover::after {
-        box-shadow: 0 0 15px #ea4335;
+        box-shadow: 0 0 15px #56AE8C;
         opacity: 1;
       }
       .lang-btn:hover {
@@ -722,6 +756,149 @@
         color: white;
         border-color: #41ba96;
       }
+      .profile-subtitle {
+        font-size: 0.7rem;
+        color: #94a3b8;
+        margin-bottom: 15px;
+      }
+      .recommendation-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #fff;
+      }
+      .recommendation-icon {
+        display: inline-flex;
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        color: #41ba96;
+      }
+      .recommendation-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+      .recommendation-link {
+        display: inline-block;
+        margin-top: 4px;
+        color: #60a5fa; /* action / navigation blue */
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+      .recommendation-link:hover {
+        color: #93c5fd;
+        text-decoration: underline;
+      }
+
+      /* Certifications */
+      .cert-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 25px;
+      }
+
+      .cert-card {
+        background: rgba(30, 41, 59, 0.8);
+        border: 1px solid rgba(65, 186, 150, 0.2);
+        border-radius: 12px;
+        padding: 28px 24px;
+        text-align: center;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .cert-card:hover {
+        border-color: rgba(65, 186, 150, 0.5);
+        background: rgba(30, 41, 59, 0.95);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(65, 186, 150, 0.12);
+      }
+
+      .cert-badge {
+        width: 140px;
+        height: auto;
+        border-radius: 10px;
+        margin-bottom: 18px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+        transition: transform 0.3s ease;
+      }
+
+      .cert-card:hover .cert-badge {
+        transform: scale(1.04);
+      }
+
+      .cert-title {
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: #e2e8f0;
+        margin-bottom: 6px;
+        line-height: 1.35;
+      }
+
+      .cert-issuer {
+        font-size: 0.85rem;
+        color: #94a3b8;
+        margin-bottom: 14px;
+      }
+
+      .cert-cta {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #60a5fa;
+        margin-top: auto;
+      }
+
+      .cert-card:hover .cert-cta {
+        color: #93c5fd;
+        text-decoration: underline;
+      }
+
+      .cert-intro {
+        color: #cbd5e1;
+        font-size: 1.05rem;
+        line-height: 1.8;
+        margin-bottom: 30px;
+        max-width: 800px;
+      }
+
+      .cert-badge-default {
+        width: 140px;
+        height: 140px;
+        border-radius: 12px;
+        margin-bottom: 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: linear-gradient(145deg, rgba(65, 186, 150, 0.18), rgba(15, 23, 42, 0.9));
+        border: 1px solid rgba(65, 186, 150, 0.35);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+        color: #41ba96;
+        transition: transform 0.3s ease;
+      }
+
+      .cert-card:hover .cert-badge-default {
+        transform: scale(1.04);
+      }
+
+      .cert-badge-default i {
+        font-size: 2.4rem;
+      }
+
+      .cert-badge-default span {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #94a3b8;
+      }
     </style>
   </head>
   <body>
@@ -733,11 +910,27 @@
         <button class="lang-btn" data-lang="en">EN</button>
       </div>
 
-      <div class="profile">
-        <div class="avatar-wrapper">
-          <span class="status-dot"></span>
-          <img src="images/profile.jpg" class="profile-photo" alt="Profile Photo" />
-        </div>
+<div class="profile">
+  <div class="avatar-wrapper">
+    <span class="status-dot"></span>
+    <img src="images/profile.jpg" class="profile-photo" alt="Profile Photo" />
+  </div>
+
+  <h3
+    class="profile-title"
+    data-fr="Ingénieur DevSecOps"
+    data-en="DevSecOps Engineer"
+  >
+    Ingénieur DevSecOps
+  </h3>
+
+  <small
+    class="profile-subtitle"
+    data-fr="Architecture Linux • Sécurité • Automatisation"
+    data-en="Linux Architecture • Security • Automation"
+  >
+    Architecture Linux • Sécurité • Automatisation
+  </small>
 
         <div class="social-icons">
           <a
@@ -750,6 +943,12 @@
           </a>
           <a href="https://github.com/sbryans/" class="icon github" target="_blank" style="text-decoration: none">
             <i class="fab fa-github"></i>
+          </a>
+          <a href="https://www.youtube.com/@greenleyf/" class="icon youtube" target="_blank" style="text-decoration: none">
+            <i class="fab fa-youtube"></i>
+          </a>
+          <a href="https://linktr.ee/greenleyf" class="icon link" target="_blank" style="text-decoration: none">
+            <i class="fas fa-link"></i>
           </a>
           <a
             href="mailto:admin@greenleyf.com?subject=CV%20-%20Réponse&amp;body=Bonjour%2C%20Sean%20Paul.%20Nous%20sommes%20très%20intéressés%20par%20votre%20profil.%20Nous%20souhaitons%20prendre%20un%20rendez-vous%20avec%20vous."
@@ -764,20 +963,15 @@
       <h1>&gt; root@architect:~$</h1>
       <p class="typing" id="typingText"></p>
 
-      <p
-        data-fr="Sécurisé • Renforcé • Infrastructure Scalable"
-        data-en="Secure • Hardened • Scalable Infrastructure"
-      ></p>
     </header>
+
     <div class="container">
       <section class="intro-section">
         <p
-          data-fr="Architecte Linux depuis 2006, spécialisé dans la conception d'infrastructures rapides, sécurisées et résilientes. Expertise approfondie en sysadmin et réseau, avec un accent particulier sur la construction et le durcissement de systèmes Linux qui scale."
-          data-en="Linux architect since 2006, specializing in building infrastructure that is fast, secure, and resilient. Deep expertise in sysadmin and networking, with a sharp focus on building and hardening Linux systems that scale."
+          data-fr="Architecte Linux et ingénieur infrastructure, spécialisé dans la conception, l’ingénierie, la sécurisation et la mise à l’échelle d’environnements Linux complexes. Conception et mise en œuvre d’infrastructures performantes, sécurisées et résilientes pour de grands groupes, des structures à taille plus réduite et dans le cadre de missions de conseil indépendantes. Expertise couvrant l’ensemble de la chaîne technique, des systèmes Linux et des réseaux jusqu’à l’architecture cloud, l’automatisation, le DevOps, la sécurité et les plateformes de production. Habitué à intervenir sur des problématiques complexes, de la conception d’architecture à la mise en œuvre et à l’exploitation de solutions fiables et pérennes."
+          data-en="Linux architect and infrastructure engineer with deep expertise in designing, engineering, securing, and scaling complex Linux environments. Designed and delivered fast, secure, and resilient infrastructure across large enterprises, smaller organizations, and independent consulting engagements. Comfortable working from low-level systems and network engineering through to cloud architecture, automation, security, and production platforms. Hands-on by nature, with the architectural depth to solve complex problems and build systems that remain reliable under pressure."
         >
-          Architecte Linux chevronné avec 20+ ans d'expérience maintenant l'infrastructure rapide, sécurisée et
-          résiliente. Racines profondes en sysadmin et réseau, avec un accent particulier sur la construction et le
-          renforcement des systèmes Linux qui scale.
+          Architecte Linux et ingénieur infrastructure, spécialisé dans la conception, l’ingénierie, la sécurisation et la mise à l’échelle d’environnements Linux complexes. Conception et mise en œuvre d’infrastructures performantes, sécurisées et résilientes pour de grands groupes, des structures à taille plus réduite et dans le cadre de missions de conseil indépendantes. Expertise couvrant l’ensemble de la chaîne technique, des systèmes Linux et des réseaux jusqu’à l’architecture cloud, l’automatisation, le DevOps, la sécurité et les plateformes de production. Habitué à intervenir sur des problématiques complexes, de la conception d’architecture à la mise en œuvre et à l’exploitation de solutions fiables et pérennes.
         </p>
       </section>
 
@@ -810,23 +1004,23 @@
               Sécurité &amp; Renforcement
             </h3>
             <p
-              data-fr="Mise en place d'environnements de sécurité en profondeur : Wazuh en XDR/SIEM, Snort en IPS, honeypots, alertes personnalisées et déclencheurs en temps réel. Solide expérience avec les pare-feu pfSense, VPN (OpenVPN, WireGuard), DNS sinkholing, portails captifs et contrôle du trafic."
-              data-en="Built layered security environments using Wazuh as XDR/SIEM, Snort for IPS, honeypots, custom alerting systems, and real-time triggers. Deep experience with pfSense firewalls, VPNs (OpenVPN, WireGuard), DNS sinkholing, captive portals, and traffic shaping."
+              data-fr="Conception et mise en œuvre d’architectures de sécurité multicouches intégrant des solutions IDS/IPS, SIEM et XDR, ainsi que des mécanismes de corrélation des événements, de supervision continue et de détection et réponse en temps réel aux incidents. Expertise en sécurité des réseaux et des infrastructures, couvrant les pare-feu, VPN, filtrage et contrôle des flux, sécurisation et sinkholing DNS, segmentation réseau, contrôle des accès, portails captifs et gestion du trafic. Développement de mécanismes automatisés de détection, d’alerte et de réponse, avec une approche fondée sur la défense en profondeur, la détection proactive des menaces et la surveillance continue de la sécurité.
+"
+              data-en="Designed and implemented layered security architectures incorporating IDS/IPS, SIEM, XDR, security event correlation, continuous monitoring, and real-time incident detection and response. Expertise in network and infrastructure security, including firewalls, VPNs, traffic filtering and control, secure DNS and DNS sinkholing, network segmentation, access control, captive portals, and traffic management. Developed automated detection, alerting, and response mechanisms, with a focus on proactive threat detection, continuous security monitoring, and defense in depth."
             >
-              Création d'environnements de sécurité en couches utilisant Wazuh comme XDR/SIEM, Snort pour l'IPS,
-              honeypots, systèmes d'alerte personnalisés et triggers en temps réel. Expérience approfondie avec les
-              pare-feu pfSense, VPN (OpenVPN, WireGuard), DNS sinkholing, captive portals et traffic shaping.
+              Conception et mise en œuvre d’architectures de sécurité multicouches intégrant des solutions IDS/IPS, SIEM et XDR, ainsi que des mécanismes de corrélation des événements, de supervision continue et de détection et réponse en temps réel aux incidents. Expertise en sécurité des réseaux et des infrastructures, couvrant les pare-feu, VPN, filtrage et contrôle des flux, sécurisation et sinkholing DNS, segmentation réseau, contrôle des accès, portails captifs et gestion du trafic. Développement de mécanismes automatisés de détection, d’alerte et de réponse, avec une approche fondée sur la défense en profondeur, la détection proactive des menaces et la surveillance continue de la sécurité.
+
             </p>
           </div>
           <div class="expertise-card">
             <h3 data-fr="Architecture Réseau" data-en="Network Architecture">Architecture Réseau</h3>
             <p
-              data-fr="Avec Cloudflare depuis 2015 pour la sécurité edge, le routage du trafic et les performances DNS. Conception et déploiement de pare-feu nouvelle génération, d'infrastructures VPN et de topologies réseau résilientes, avec la sécurité comme priorité absolue."
-              data-en="With Cloudflare since 2015 for edge security, traffic routing, and DNS performance. Design and deployment of next-gen firewalls, VPN infrastructure, and resilient network topologies, with security as the absolute priority."
+              data-fr="Expertise en sécurité réseau, services edge et infrastructures distribuées, avec une expérience approfondie dans la conception et l’exploitation d’architectures sécurisées, performantes et résilientes. Conception et déploiement d’architectures réseau de nouvelle génération, intégrant pare-feu avancés, VPN, contrôle et routage des flux, services DNS, protection des environnements exposés et topologies hautement résilientes. Approche orientée sécurité par conception, avec une attention particulière portée à la disponibilité, aux performances et à la maîtrise des flux réseau."
+              data-en="Expertise in network security, edge services, and distributed infrastructure, with extensive experience designing and operating secure, high-performance, and resilient architectures. Design and deployment of next-generation network architectures, incorporating advanced firewalling, VPN infrastructure, traffic routing and control, DNS services, protection of internet-facing environments, and highly resilient network topologies. A security-by-design approach with a strong focus on availability, performance, and control of network traffic.
+"
             >
-              9+ ans avec Cloudflare pour la sécurité edge, le routage du trafic et la performance DNS. Conception et
-              implémentation de pare-feu nouvelle génération, infrastructure VPN et topologies réseau résilientes
-              mettant la sécurité au premier plan.
+              Expertise en sécurité réseau, services edge et infrastructures distribuées, avec une expérience approfondie dans la conception et l’exploitation d’architectures sécurisées, performantes et résilientes. Conception et déploiement d’architectures réseau de nouvelle génération, intégrant pare-feu avancés, VPN, contrôle et routage des flux, services DNS, protection des environnements exposés et topologies hautement résilientes. Approche orientée sécurité par conception, avec une attention particulière portée à la disponibilité, aux performances et à la maîtrise des flux réseau.
+
             </p>
           </div>
           <div class="expertise-card">
@@ -834,12 +1028,10 @@
               Infrastructure &amp; Automatisation
             </h3>
             <p
-              data-fr="Terraform, Ansible et SemaphoreUI pour l'infrastructure as code. Observabilité assurée via Zabbix, Prometheus et Grafana. Cluster Proxmox à 3 nœuds avec pools ZFS, réplication et snapshots automatisés. Pipelines CI/CD Jenkins avec contrôle qualité orienté sécurité."
-              data-en="Terraform, Ansible, SemaphoreUI for infrastructure as code. Observability with Zabbix, Prometheus, and Grafana. 3-node Proxmox cluster with ZFS pools, replication, and snapshots. Jenkins CI/CD pipelines with security-focused QC."
+              data-fr="Automatisation et orchestration des infrastructures selon les principes de l’Infrastructure as Code, avec un accent sur la reproductibilité, la cohérence et la fiabilité des déploiements. Conception et exploitation de plateformes de virtualisation et de stockage résilientes, intégrant clustering, réplication, snapshots et haute disponibilité. Mise en place d’architectures complètes de supervision et d’observabilité, avec alerting automatisé et analyse des performances. Développement de processus CI/CD intégrant des contrôles de sécurité, l’assurance qualité et la validation automatisée."
+              data-en="Infrastructure automation and orchestration using Infrastructure as Code principles, with a focus on repeatability, consistency, and reliable deployment processes. Design and operation of resilient virtualization and storage platforms, including clustering, replication, snapshots, and high availability. Implementation of comprehensive observability and monitoring architectures, with automated alerting and performance analysis. Development of CI/CD processes incorporating security controls, quality assurance, and automated validation."
             >
-              Terraform, Ansible et SemaphoreUI pour l'infrastructure as code. Observabilité assurée via Zabbix,
-              Prometheus et Grafana. Cluster Proxmox à 3 nœuds avec pools ZFS, réplication et snapshots automatisés.
-              Pipelines CI/CD Jenkins avec contrôle qualité orienté sécurité.
+              Automatisation et orchestration des infrastructures selon les principes de l’Infrastructure as Code, avec un accent sur la reproductibilité, la cohérence et la fiabilité des déploiements. Conception et exploitation de plateformes de virtualisation et de stockage résilientes, intégrant clustering, réplication, snapshots et haute disponibilité. Mise en place d’architectures complètes de supervision et d’observabilité, avec alerting automatisé et analyse des performances. Développement de processus CI/CD intégrant des contrôles de sécurité, l’assurance qualité et la validation automatisée.
             </p>
           </div>
           <div class="expertise-card">
@@ -847,12 +1039,21 @@
               Développement &amp; Outillage
             </h3>
             <p
-              data-fr="Développement depuis 2014 — principalement Ruby, avec une adoption récente de Go. Conception d'outils sur mesure et automatisation de workflows. Conteneurisation Docker, serveurs mail personnalisés, solutions de stockage sur mesure et gestion avancée des disques."
-              data-en="Coding since 2014 — primarily Ruby, with more recent adoption of Go. Building custom tools and automating workflows. Docker containerization, custom mail servers, storage solutions, and drive sledding expertise."
+              data-fr="Ingénierie logicielle depuis 2014, spécialisée dans la conception et le développement de logiciels sur mesure, de solutions d’automatisation et d’outils d’infrastructure. Expérience dans la conception de solutions étroitement intégrées aux environnements techniques et opérationnels, avec un accent sur la fiabilité, les performances, la maintenabilité et l’efficacité opérationnelle. Développement de plateformes internes, de chaînes d’automatisation et de systèmes dédiés répondant à des problématiques d’infrastructure complexes et à des environnements à grande échelle."
+              data-en="Software engineering since 2014, focused on the design and development of custom software, automation, and infrastructure tooling. Experience building solutions that integrate closely with infrastructure and operational environments, with an emphasis on reliability, performance, maintainability, and operational efficiency. Development of internal platforms, automation workflows, and purpose-built systems for complex infrastructure and large-scale operational requirements."
             >
-              Développement depuis 2014 — principalement Ruby, avec une adoption récente de Go. Conception d'outils sur
-              mesure et automatisation de workflows. Conteneurisation Docker, serveurs mail personnalisés, solutions de
-              stockage sur mesure et gestion avancée des disques.
+              Ingénierie logicielle depuis 2014, spécialisée dans la conception et le développement de logiciels sur mesure, de solutions d’automatisation et d’outils d’infrastructure. Expérience dans la conception de solutions étroitement intégrées aux environnements techniques et opérationnels, avec un accent sur la fiabilité, les performances, la maintenabilité et l’efficacité opérationnelle. Développement de plateformes internes, de chaînes d’automatisation et de systèmes dédiés répondant à des problématiques d’infrastructure complexes et à des environnements à grande échelle.
+            </p>
+          </div>
+          <div class="expertise-card">
+            <h3 data-fr="Ingénierie IA" data-en="AI Engineering">
+              Ingénierie IA
+            </h3>
+            <p
+              data-fr="Conception et mise en œuvre de pipelines IA intégrant des modèles hébergés sur site, des architectures RAG, des bases vectorielles, le traitement documentaire, des services d’inférence et des workflows automatisés. Développement d’infrastructures IA sécurisées et évolutives couvrant le déploiement des modèles, l’ingestion des données, la recherche contextuelle, l’orchestration et la supervision. Mise en place de mécanismes d’automatisation pour l’extraction des connaissances, la génération augmentée par récupération, l’exécution de tâches et l’assistance aux opérations, avec une approche axée sur l’auto-hébergement, la souveraineté des données, les performances, la fiabilité et la mise en production."
+              data-en="Designed and engineered AI pipelines integrating on-premises models, RAG architectures, vector databases, document processing, inference services, and automated workflows. Built secure, scalable AI infrastructure with model deployment, data ingestion, retrieval, orchestration, and monitoring. Developed automation mechanisms for knowledge extraction, contextual retrieval, task execution, and AI-assisted operations, with a focus on self-hosted systems, data sovereignty, performance, reliability, and production readiness."
+            >
+              Conception et mise en œuvre de pipelines IA intégrant des modèles hébergés sur site, des architectures RAG, des bases vectorielles, le traitement documentaire, des services d’inférence et des workflows automatisés. Développement d’infrastructures IA sécurisées et évolutives couvrant le déploiement des modèles, l’ingestion des données, la recherche contextuelle, l’orchestration et la supervision. Mise en place de mécanismes d’automatisation pour l’extraction des connaissances, la génération augmentée par récupération, l’exécution de tâches et l’assistance aux opérations, avec une approche axée sur l’auto-hébergement, la souveraineté des données, les performances, la fiabilité et la mise en production.
             </p>
           </div>
         </div>
@@ -861,7 +1062,7 @@
       <section class="section">
         <h2 data-fr="Expérience Technologique" data-en="Technology Experience">Expérience Technologique</h2>
 
-        <div class="filter-buttons">
+        <div class="filter-buttons" id="techFilterButtons">
           <button
             class="filter-btn active"
             data-filter="all"
@@ -882,6 +1083,49 @@
 
         <div class="tech-grid" id="techGrid">
           <!-- Technologies will be generated by JavaScript -->
+        </div>
+        <div id="showMoreContainer" style="text-align: center; margin-top: 25px; display: none;">
+          <button class="filter-btn" id="showMoreTechs" type="button"></button>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 data-fr="Certifications" data-en="Certifications">Certifications</h2>
+        <p
+          class="cert-intro"
+          data-fr="Les badges ci-dessous attestent des formations suivies. Les certificats complets sont disponibles sur demande afin de préserver l’intégrité des documents."
+          data-en="The badges below attest to completed training. Full certificates are available upon request to preserve document integrity."
+        >
+          Les badges ci-dessous attestent des formations suivies. Les certificats complets sont disponibles sur demande afin de préserver l’intégrité des documents.
+        </p>
+
+        <div class="filter-buttons" id="certFilterButtons">
+          <button
+            class="filter-btn active"
+            data-filter="all"
+            data-fr="Toutes les certifications"
+            data-en="All Certifications"
+          >
+            Toutes les certifications
+          </button>
+          <button class="filter-btn" data-filter="architecture" data-fr="Architecture" data-en="Architecture">
+            Architecture
+          </button>
+          <button class="filter-btn" data-filter="secops" data-fr="SecOps" data-en="SecOps">SecOps</button>
+          <button class="filter-btn" data-filter="devops" data-fr="DevOps" data-en="DevOps">DevOps</button>
+          <button class="filter-btn" data-filter="development" data-fr="Développement" data-en="Development">
+            Développement
+          </button>
+          <button class="filter-btn" data-filter="other" data-fr="Autres" data-en="Other">
+            Autres
+          </button>
+        </div>
+
+        <div class="cert-grid" id="certGrid">
+          <!-- Certifications will be generated by JavaScript -->
+        </div>
+        <div id="showMoreCertsContainer" style="text-align: center; margin-top: 25px; display: none;">
+          <button class="filter-btn" id="showMoreCerts" type="button"></button>
         </div>
       </section>
 
@@ -918,6 +1162,67 @@
           </div>
         </div>
       </section>
+
+      <section class="section">
+        <h2
+          data-fr="Lettres de recommandation"
+          data-en="Letters of Recommendation">
+          Lettres de recommandation
+        </h2>
+
+        <div class="expertise-grid">
+          <div class="expertise-card recommendation-card">
+
+            <h3 class="recommendation-title">
+              <span class="recommendation-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M5 3.5h9l5 5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M14 3.5v5h5"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M8 12h8M8 15.5h5"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+
+              <span
+                data-fr="Références professionnelles"
+                data-en="Professional References">
+                Références professionnelles
+              </span>
+            </h3>
+
+            <p
+              data-fr="Des lettres de recommandation sont disponibles sur demande. L'accès est restreint afin de préserver la confidentialité des personnes et organisations concernées."
+              data-en="Professional letters of recommendation are available upon request. Access is restricted to respect the confidentiality of the individuals and organizations concerned.">
+              Des lettres de recommandation sont disponibles sur demande. L'accès est restreint afin de préserver la confidentialité des personnes et organisations concernées.
+            </p>
+
+            <a
+              class="recommendation-link"
+              href="https://drive.google.com/drive/folders/1wIjG94u6YkTlApDQw3mFRqoR8fK7ay1Z?usp=drive_link"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-fr="Demander l'accès ↗"
+              data-en="Request access ↗">
+              Demander l'accès ↗
+            </a>
+
+          </div>
+        </div>
+      </section>
     </div>
     <footer>
       <p
@@ -941,56 +1246,504 @@
         p.dataset.en = p.dataset.en.replace("YEAR", year);
       </script>
     </footer>
-    <!-- Past experiences -->
+    
     <script>
+      <!-- Certifications -->
       const currentYear = 2026;
       let currentLanguage = "fr";
+      let showAllTechs = false;
+      const TECH_PAGE_SIZE = 3;
+      let showAllCerts = false;
+      const CERT_PAGE_SIZE = 3;
+
+      const certifications = [
+        {
+          name_fr: "Essentiels de la cybersécurité",
+          name_en: "Cybersecurity Essentials",
+          issuer: "Linux Foundation Education",
+          code: "LFC108",
+          category: "secops",
+          image: "images/badges/Linux Foundation/LFC108.png",
+          driveUrl: "https://drive.google.com/file/d/1RwZnAEQEtL7KVF9QkujmbQmWmLDUd2VQ/view?usp=drive_link",
+        },
+        {
+          name_fr: "Développer des logiciels sécurisés",
+          name_en: "Developing Secure Software",
+          issuer: "Linux Foundation Education",
+          code: "LFD121",
+          category: "development",
+          image: "images/badges/Linux Foundation/LFD121.png",
+          driveUrl: "https://drive.google.com/file/d/1xkg7v69faRSyKiLaFDn_qdXmrSbAi_bV/view?usp=drive_link",
+        },
+        {
+          name_fr: "Sécurité pour les responsables du développement logiciel",
+          name_en: "Security for Software Development Managers",
+          issuer: "Linux Foundation Education",
+          code: "LFD125",
+          category: "development",
+          image: "images/badges/Linux Foundation/LFD125.png",
+          driveUrl: "https://drive.google.com/file/d/1EdVfwIZgVhVk2OUFTsuAp4A83ej_6uqz/view?usp=drive_link",
+        },
+        {
+          name_fr: "Comprendre la loi européenne sur la cyber-résilience (CRA)",
+          name_en: "Understanding the EU Cyber Resilience Act (CRA)",
+          issuer: "Linux Foundation Education",
+          code: "LFEL1001",
+          category: "secops",
+          image: "images/badges/Linux Foundation/LFEL1001.png",
+          driveUrl: "https://drive.google.com/file/d/1UHm_3oRfR9KCt3emzDxzLFS1EKFpr7sI/view?usp=drive_link",
+        },
+        {
+          name_fr: "Authentification et autorisation pour les API Web",
+          name_en: "Authentication and Authorization for Web-API",
+          issuer: "Linux Foundation Education",
+          code: "LFEL1004",
+          category: "secops",
+          image: "images/badges/Linux Foundation/LFEL1004.png",
+          driveUrl: "https://drive.google.com/file/d/1Yc2HGQ_C15jXx0pTiytIUT9TlvdFIQe_/view?usp=drive_link",
+        },
+        {
+          name_fr: "Auto-évaluations de sécurité pour les projets open source",
+          name_en: "Security Self-Assessments for Open Source Projects",
+          issuer: "Linux Foundation Education",
+          code: "LFEL1005",
+          category: "secops",
+          image: "images/badges/Linux Foundation/LFEL1005.png",
+          driveUrl: "https://drive.google.com/file/d/14lyUKCMMoY237od85Cu5Km9tINJkGeKm/view?usp=drive_link",
+        },
+        {
+          name_fr: "Sécuriser les projets avec OpenSSF Scorecard",
+          name_en: "Securing Projects with OpenSSF Scorecard",
+          issuer: "Linux Foundation Education",
+          code: "LFEL1006",
+          category: "secops",
+          image: "images/badges/Linux Foundation/LFEL1006.png",
+          driveUrl: "https://drive.google.com/file/d/11RhTG08SqwZOsqSb23hGkqZ1LFw5BFHF/view?usp=drive_link",
+        },
+        {
+          name_fr: "Automatiser la sécurité de la chaîne d'approvisionnement — SBOM et signatures",
+          name_en: "Automating Supply Chain Security - SBOMs and Signatures",
+          issuer: "Linux Foundation Education",
+          code: "LFEL1007",
+          category: "secops",
+          image: "images/badges/Linux Foundation/LFEL1007.png",
+          driveUrl: "https://drive.google.com/file/d/1XnhJRHJBBejqyhJgLTp6F13_U1FpSWG1/view?usp=drive_link",
+        },
+        {
+          name_fr: "Exploits XSS et défenses",
+          name_en: "XSS Exploits and Defenses",
+          issuer: "Linux Foundation Education",
+          code: "LFEL1010",
+          category: "secops",
+          image: "images/badges/Linux Foundation/LFEL1010.png",
+          driveUrl: "https://drive.google.com/file/d/1ZHxXR8eYHhbuAUGMmYffKETynIqG5pbV/view?usp=drive_link",
+        },
+        {
+          name_fr: "Développement logiciel sécurisé piloté par l'IA/ML",
+          name_en: "Secure AI-ML-Driven Software Development",
+          issuer: "Linux Foundation Education",
+          code: "LFEL1012",
+          category: "development",
+          image: "images/badges/Linux Foundation/LFEL1012.png",
+          driveUrl: "https://drive.google.com/file/d/1-0gM_H-e4bIIyppIBJGmg5VDR-KK76tX/view?usp=drive_link",
+        },
+        {
+          name_fr: "Introduction à Istio",
+          name_en: "Introduction to Istio",
+          issuer: "Linux Foundation Education",
+          code: "LFS144",
+          category: "architecture",
+          image: "images/badges/Linux Foundation/LFS144.png",
+          driveUrl: "https://drive.google.com/file/d/1y7IVdAQY1RGtx_rGeGudmf_9iq0J0pgg/view?usp=drive_link",
+        },
+        {
+          name_fr: "Introduction à Cilium",
+          name_en: "Introduction to Cilium",
+          issuer: "Linux Foundation Education",
+          code: "LFS146",
+          category: "architecture",
+          image: "images/badges/Linux Foundation/LFS146.png",
+          driveUrl: "https://drive.google.com/file/d/1SR3vRo5faFsMs7HQLDuJ0OQuzQAu8mrd/view?usp=drive_link",
+        },
+        {
+          name_fr: "Introduction au serverless sur Kubernetes",
+          name_en: "Introduction to Serverless on Kubernetes",
+          issuer: "Linux Foundation Education",
+          code: "LFS157",
+          category: "architecture",
+          image: "images/badges/Linux Foundation/LFS157.png",
+          driveUrl: "https://drive.google.com/file/d/1hO7gAdUV8gIctzdWQQaoPGapLuKoLr6a/view?usp=drive_link",
+        },
+        {
+          name_fr: "Introduction à Kubernetes",
+          name_en: "Introduction to Kubernetes",
+          issuer: "Linux Foundation Education",
+          code: "LFS158",
+          category: "architecture",
+          image: "images/badges/Linux Foundation/LFS158.png",
+          driveUrl: "https://drive.google.com/file/d/1QSFbnfbA5J8Af_acmR5VJkkgVyOmkgO_/view?usp=drive_link",
+        },
+        {
+          name_fr: "Introduction au GitOps",
+          name_en: "Introduction to GitOps",
+          issuer: "Linux Foundation Education",
+          code: "LFS169",
+          category: "devops",
+          image: "images/badges/Linux Foundation/LFS169.png",
+          driveUrl: "https://drive.google.com/file/d/1gcjBiTOKCCgiondjpqsiUYNWaQ2GzZ3f/view?usp=drive_link",
+        },
+        {
+          name_fr: "Introduction au DevSecOps pour les managers",
+          name_en: "Introduction to DevSecOps for Managers",
+          issuer: "Linux Foundation Education",
+          code: "LFS180",
+          category: "devops",
+          image: "images/badges/Linux Foundation/LFS180.png",
+          driveUrl: "https://drive.google.com/file/d/16flwGgE8Amb-ngDolCVgurNfY8qIC1sG/view?usp=drive_link",
+        },
+        {
+          name_fr: "Sécuriser la chaîne d'approvisionnement logicielle avec Sigstore",
+          name_en: "Securing Your Software Supply Chain with Sigstore",
+          issuer: "Linux Foundation Education",
+          code: "LFS182",
+          category: "devops",
+          image: null,
+          driveUrl: "https://drive.google.com/file/d/1E1RITOJ1-Yn_ftIjdYLhv7gUmuVfez10/view?usp=drive_link",
+        },
+        {
+          name_fr: "Introduction au Zero Trust",
+          name_en: "Introduction to Zero Trust",
+          issuer: "Linux Foundation Education",
+          code: "LFS183",
+          category: "architecture",
+          image: "images/badges/Linux Foundation/LFS183.png",
+          driveUrl: "https://drive.google.com/file/d/1RZsoFQbd2ogHIumfAvgCxA8_reopBx6I/view?usp=drive_link",
+        },
+        {
+          name_fr: "Introduction à la sécurité JavaScript",
+          name_en: "Introduction to JavaScript Security",
+          issuer: "Linux Foundation Education",
+          code: "LFS184",
+          category: "development",
+          image: "images/badges/Linux Foundation/LFS184.png",
+          driveUrl: "https://drive.google.com/file/d/1njWiJkO9lNnDC15j2lGOwuWy23qMxleL/view?usp=drive_link",
+        },
+        {
+          name_fr: "Fondamentaux du Service Mesh",
+          name_en: "Service Mesh Fundamentals",
+          issuer: "Linux Foundation Education",
+          code: "LFS243",
+          category: "architecture",
+          image: "images/badges/Linux Foundation/LFS243.png",
+          driveUrl: "https://drive.google.com/file/d/1KoRmC8NIWMpV3ZH4-yvi2wR_MdTkQ1tb/view?usp=drive_link",
+        },
+        {
+          name_fr: "Gestion des applications Kubernetes avec Helm",
+          name_en: "Managing Kubernetes Applications with Helm",
+          issuer: "Linux Foundation Education",
+          code: "LFS244",
+          category: "devops",
+          image: "images/badges/Linux Foundation/LFS244.png",
+          driveUrl: "https://drive.google.com/file/d/1s13wN7hl_u6e47lEK-VO35zbJuKALuNa/view?usp=drive_link",
+        },
+        {
+          name_fr: "Fondamentaux du Service Mesh Istio",
+          name_en: "Istio Service Mesh Essentials",
+          issuer: "Linux Foundation Education",
+          code: "LFS245",
+          category: "architecture",
+          image: "images/badges/Linux Foundation/LFS245.png",
+          driveUrl: "https://drive.google.com/file/d/1rrDgk4BeLvMG1Tx1X1usUmqDdZ0C4LVR/view?usp=drive_link",
+        },
+        {
+          name_fr: "Applications serverless et événementielles avec Knative",
+          name_en: "Serverless and Event-Driven Applications with Knative",
+          issuer: "Linux Foundation Education",
+          code: "LFS246",
+          category: "architecture",
+          image: "images/badges/Linux Foundation/LFS246.png",
+          driveUrl: "https://drive.google.com/file/d/1BnzFqRPGufpXLFiVX3NkY90n14wzDdif/view?usp=drive_link",
+        },
+        {
+          name_fr: "Fondamentaux Kubernetes et Cloud Native",
+          name_en: "Kubernetes and Cloud Native Essentials",
+          issuer: "Linux Foundation Education",
+          code: "LFS250",
+          category: "architecture",
+          image: "images/badges/Linux Foundation/LFS250.png",
+          driveUrl: "https://drive.google.com/file/d/1WnrLIUezIp3sHwMK9frD3CxtKZAZlLAc/view?usp=drive_link",
+        },
+        {
+          name_fr: "Fondamentaux des conteneurs",
+          name_en: "Containers Fundamentals",
+          issuer: "Linux Foundation Education",
+          code: "LFS253",
+          category: "architecture",
+          image: "images/badges/Linux Foundation/LFS253.png",
+          driveUrl: "https://drive.google.com/file/d/1dRYqPWljAOkZoK7on7Bf1AQCMUuYv8Xc/view?usp=drive_link",
+        },
+        {
+          name_fr: "Maîtriser la sécurité Kubernetes avec Kyverno",
+          name_en: "Mastering Kubernetes Security with Kyverno",
+          issuer: "Linux Foundation Education",
+          code: "LFS255",
+          category: "secops",
+          image: "images/badges/Linux Foundation/LFS255.png",
+          driveUrl: "https://drive.google.com/file/d/1UrQwHLOcR0KpTvtMjG8LyTtNrAob6N6Q/view?usp=drive_link",
+        },
+        {
+          name_fr: "DevOps et gestion des workflows avec Argo",
+          name_en: "DevOps and Workflow Management with Argo",
+          issuer: "Linux Foundation Education",
+          code: "LFS256",
+          category: "devops",
+          image: "images/badges/Linux Foundation/LFS256.png",
+          driveUrl: "https://drive.google.com/file/d/1w2bN8a1R-CHu9mUyxFwsUBE62CcheQMs/view?usp=drive_link",
+        },
+        {
+          name_fr: "Mise à l'échelle automatique pilotée par les événements Kubernetes avec KEDA",
+          name_en: "Mastering Kubernetes Event-Driven Autoscaling with KEDA",
+          issuer: "Linux Foundation Education",
+          code: "LFS257",
+          category: "devops",
+          image: "images/badges/Linux Foundation/LFS257.png",
+          driveUrl: "https://drive.google.com/file/d/1uhHdHJA66wh-hDoYfwo1_YfKgfePx-wB/view?usp=drive_link",
+        },
+        {
+          name_fr: "Fondamentaux de Kubernetes",
+          name_en: "Kubernetes Fundamentals",
+          issuer: "Linux Foundation Education",
+          code: "LFS258",
+          category: "architecture",
+          image: "images/badges/Linux Foundation/LFS258.png",
+          driveUrl: "https://drive.google.com/file/d/1ns70BPD9GxY-3HXZz4txoPvYznryQ17M/view?usp=drive_link",
+        },
+        {
+          name_fr: "Fondamentaux de la sécurité Kubernetes",
+          name_en: "Kubernetes Security Essentials",
+          issuer: "Linux Foundation Education",
+          code: "LFS260",
+          category: "secops",
+          image: "images/badges/Linux Foundation/LFS260.png",
+          driveUrl: "https://drive.google.com/file/d/14z4lAJroe9t-jRPegkhox3PNXjMFIQ1l/view?usp=drive_link",
+        },
+        {
+          name_fr: "Fondamentaux du DevOps et du SRE",
+          name_en: "DevOps and SRE Fundamentals",
+          issuer: "Linux Foundation Education",
+          code: "LFS261",
+          category: "devops",
+          image: "images/badges/Linux Foundation/LFS261.png",
+          driveUrl: "https://drive.google.com/file/d/1lolb_6D5gDQxonU4QoY_n-zd5P3MfpYx/view?usp=drive_link",
+        },
+        {
+          name_fr: "Mise en œuvre du DevSecOps",
+          name_en: "Implementing DevSecOps",
+          issuer: "Linux Foundation Education",
+          code: "LFS262",
+          category: "devops",
+          image: "images/badges/Linux Foundation/LFS262.png",
+          driveUrl: "https://drive.google.com/file/d/13cwIKiJ8NygxFnSwmfEhhepQxXB3zobV/view?usp=drive_link",
+        },
+        {
+          name_fr: "Livraison continue GitOps sur Kubernetes avec Flux",
+          name_en: "GitOps Continuous Delivery on Kubernetes with Flux",
+          issuer: "Linux Foundation Education",
+          code: "LFS269",
+          category: "devops",
+          image: "images/badges/Linux Foundation/LFS269.png",
+          driveUrl: "https://drive.google.com/file/d/12FSWB8KyWy8592MYEeEUihR2xd6E4HM0/view?usp=drive_link",
+        },
+        {
+          name_fr: "Comprendre les 10 principales menaces de sécurité OWASP®",
+          name_en: "Understanding the OWASP® Top 10 Security Threats",
+          issuer: "Linux Foundation Education",
+          code: "SKF100",
+          category: "secops",
+          image: "images/badges/Linux Foundation/SKF100.png",
+          driveUrl: "https://drive.google.com/file/d/1FHlZXeM-jizwKR4d8X2FMEuSrOQ_fuhn/view?usp=drive_link",
+        },
+        {
+          name_fr: "Maîtriser la sécurité des infrastructures — Stratégies, outils et pratiques",
+          name_en: "Mastering Infrastructure Security - Strategies, Tools, and Practices",
+          issuer: "Linux Foundation Education",
+          code: "SKF200",
+          category: "secops",
+          image: "images/badges/Linux Foundation/SKF200.png",
+          driveUrl: "https://drive.google.com/file/d/13yOCl8QDva20emOm-eBo-qe1a_e25eWl/view?usp=drive_link",
+        },
+        {
+          name_fr: "Modélisation des menaces — La boîte à outils essentielle",
+          name_en: "Threat Modeling - The Essentials Toolkit",
+          issuer: "Linux Foundation Education",
+          code: "SKF201",
+          category: "secops",
+          image: "images/badges/Linux Foundation/SKF201.png",
+          driveUrl: "https://drive.google.com/file/d/1-6M-qg1ocfWjsNzgq0GFne5D7d00in-S/view?usp=drive_link",
+        },
+        {
+          name_fr: "Kubernetes pour les développeurs",
+          name_en: "Kubernetes for Developers",
+          issuer: "Linux Foundation Education",
+          code: "LFD259",
+          category: "development",
+          image: "images/badges/Linux Foundation/LFD259.png",
+          driveUrl: "https://drive.google.com/file/d/1-hS2gMezXvBihudF25A4Q4qjrbOEYqjX/view?usp=drive_link",
+        },
+        {
+          name_fr: "Architecte API certifié",
+          name_en: "Certified API Designer",
+          issuer: "API Academy",
+          category: "development",
+          image: "images/badges/API Academy/Designer.png",
+          driveUrl: "https://drive.google.com/file/d/1HN44DG58lcinuAULxlB4DSrvxePVRYlc/view?usp=drive_link",
+        },
+        {
+          name_fr: "Responsable produit API certifié",
+          name_en: "Certified API Product Manager",
+          issuer: "API Academy",
+          category: "development",
+          image: "images/badges/API Academy/ProdMgr.png",
+          driveUrl: "https://drive.google.com/file/d/1jQVKIERyvMlykkWZrADS5nGVrQuS0re0/view?usp=drive_link",
+        },
+        {
+          name_fr: "Architecte certifié en sécurité des API",
+          name_en: "Certified API Security Architect",
+          issuer: "API Academy",
+          category: "secops",
+          image: "images/badges/API Academy/SecArch.png",
+          driveUrl: "https://drive.google.com/file/d/17KvelxLo__d8RkoFTUY-b_Sr96tGqJGZ/view?usp=drive_link",
+        },
+        {
+          name_fr: "Développeur React associé",
+          name_en: "Associate React Developer",
+          issuer: "OutSystems",
+          category: "development",
+          image: "images/badges/OutSystems/ReactiveDeveloper.png",
+          driveUrl: "https://drive.google.com/file/d/1O9DkPj2JUBKpU2XGv6PYiTPkY_chtTKx/view?usp=drive_link",
+        },
+        {
+          name_fr: "Développeur PHP certifié",
+          name_en: "Certified PHP Developer",
+          issuer: "W3Schools",
+          category: "development",
+          image: "images/badges/W3Schools/logo.png",
+          driveUrl: "https://drive.google.com/file/d/1EXJTwEZkT7eeHRsg7h11rHUd9Yp46_3Q/view?usp=drive_link",
+        },
+        {
+          name_fr: "Maintenance des systèmes Windows et Linux",
+          name_en: "Windows and Linux System Maintenance",
+          issuer: "CNAM - France",
+          category: "other",
+          image: "images/badges/CNAM/logo.png",
+          driveUrl: "https://drive.google.com/file/d/1E46CUMwGVRDr90l_CIkusO05vBU6KXw3/view?usp=drive_link",
+        },
+        {
+          name_fr: "Administration des systèmes Windows et Linux",
+          name_en: "Windows and Linux System Administration",
+          issuer: "CNAM - France",
+          category: "other",
+          image: "images/badges/CNAM/logo.png",
+          driveUrl: "https://drive.google.com/file/d/1NpxI3T0Jef34iIeh2dz_-uDWOO3KJ6tf/view?usp=drive_link",
+        },
+        {
+          name_fr: "Déploiement et administration des postes de travail en réseau",
+          name_en: "Network Workstation Deployment and Administration",
+          issuer: "CNAM - France",
+          category: "other",
+          image: "images/badges/CNAM/logo.png",
+          driveUrl: "https://drive.google.com/file/d/1KdmyjQfjpaLi3Qr4rBPJg05eHFUwnLN6/view?usp=drive_link",
+        },
+        {
+          name_fr: "Master International de Coaching - ACSTH",
+          name_en: "International Master Coaching - ACSTH",
+          issuer: "Erickson College - Canada",
+          category: "other",
+          image: "images/badges/Erickson College/ProfessionalCoach.png",
+          driveUrl: "https://drive.google.com/file/d/1mvrEzPXobBRgXzV6DfPmwTFTzRq37TXk/view?usp=drive_link",
+        },
+      ];
+
+      <!-- Past Experiences -->
 
       const experiences = [
         {
-          role_fr: "Security Operations Manager (SecOps)",
-          role_en: "Security Operations Manager",
-          company: "BeforeAI",
-          period: "2024 - 2025",
-          location: "Remote",
-          description_fr:
-            "Responsable de la stratégie sécurité et de la gestion des risques. Production de plus de 110 documents couvrant les bonnes pratiques, les guides d'architecture et les chemins de conception, ainsi que la validation de 20 politiques de sécurité critiques. Conception et déploiement d'un pipeline SecOps Jenkins automatisant les scans de vulnérabilités, les scans de ports, les analyses de code et les vérifications SSL. Déploiement de solutions XDR et HIDS, sécurisation des endpoints exposés et renforcement du MTA interne. Mise en place de campagnes de phishing internes, de formations à la sensibilisation à la cybersécurité et élaboration d'un Plan de Réponse aux Incidents (IRP). Préparation complète de la documentation de conformité SOC2 et négociation d'une réduction de 39% des coûts sur un système GRC intégré. Contribution clé à la préparation DORA et NIS2, réalisation d'évaluations des risques IT et production de rapports hebdomadaires de vulnérabilités à destination des équipes d'ingénierie.",
-          description_en:
-            "Led security strategy and risk management. Produced 110+ documents covering best practices, architecture guides and design decisions, and validated 20 critical security policies. Designed and deployed a Jenkins SecOps pipeline automating vulnerability scans, port scans, code analysis and SSL checks. Deployed XDR and HIDS solutions, secured exposed endpoints and hardened internal MTA security. Ran internal phishing campaigns, cybersecurity awareness training and developed an Incident Response Plan (IRP). Prepared full SOC2 compliance documentation and negotiated a 39% cost reduction on an integrated GRC system. Key contributor to DORA and NIS2 readiness, conducted IT risk assessments and delivered weekly vulnerability reports to engineering teams.",
+          "role_fr": "Fondateur & Architecte Linux",
+          "role_en": "Founder & Linux Architect",
+          "company": "CISOTK",
+          "period": "2025 - Current",
+          "location": "Remote",
+          "tags": ["secops", "devops", "architecture", "development"],
+          "description_fr": "Conception et développement de l’architecture cœur, de l’API et du réseau de collecte de Threat Intelligence de la plateforme CTEM de CISOTK, avec un objectif de restitution des renseignements de sécurité pertinents en 2 à 4 minutes en moyenne. Architecture fondée sur les principes Well-Architected et Security by Design, avec une API distribuée sous forme de binaire compilé et une stack frontend haute performance. Conception et développement de 11 services de sécurité couvrant notamment la détection de fuites de données et de compromissions, le phishing et les malwares, l’usurpation de marque et le typosquatting, la découverte de ports exposés, la vérification TLS, la détection de vulnérabilités, les tests d’intrusion, les tests de charge et les tests de résilience applicative. Conception d’une architecture évolutive orientée sécurité permettant d’automatiser la collecte, l’analyse et la restitution de données de menace contextualisées. Conception d’un pipeline d’IA permettant d’automatiser les fonctions répétitives et d’orchestrer des actions à partir de déclencheurs utilisateur, en transformant les entrées utilisateur en actions exécutables au sein des différents services de la plateforme.",
+          "description_en": "Architected and developed the core API and Threat Intelligence collection network powering CISOTK’s CTEM platform, delivering relevant security intelligence to self-service accounts in an average of 2–4 minutes. Designed the platform around Well-Architected principles and Security by Design, using a compiled-language API distributed as a single binary and a high-performance modern frontend stack. Designed and developed 11 core security services covering data leak and breach detection, phishing and malware detection, brand impersonation and typosquatting, exposed-port discovery, TLS verification, vulnerability detection, penetration testing, load testing, and application resilience testing. Built a scalable, security-focused architecture designed to automate the collection, analysis, contextualization, and delivery of threat intelligence. Designed an AI pipeline to automate repetitive functions and orchestrate actions from user-defined triggers, transforming user inputs into executable actions across the platform’s different services."
         },
         {
-          role_fr: "Directeur technique",
-          role_en: "CTO",
-          company: "Naveco",
-          period: "2023",
-          location: "Lyon, France",
-          description_fr:
-            "Mise en place du framework Agile avec Jira et Confluence, production de plus de 40 pages de documentation couvrant les bonnes pratiques, HLD et décisions d'architecture. Animation de réunions orientées résultats pour les migrations Cloud et bare metal. Pilotage des équipes DevOps, SecOps et FinOps en tant que Scrum Master et leader Agile. Conception du HLD du TOM pour une application Rails en production et rédaction de guides de replatforming PaaS vers IaaS. Déploiement de solutions IaaS pour les environnements de production et staging Rails, avec micro-services et automatisations de sécurité via packages Linux et scripts Bash. Pipelines CI/CD Jenkins et Capistrano avec scans antivirus automatisés et analyse de qualité de code. Replatforming PHP vers Rails, dockerisation complète et monitoring IT avec déclencheurs personnalisés et notifications Webhook.",
-          description_en:
-            "Rolled out Agile framework with Jira and Confluence, producing 40+ pages of documentation covering best practices, HLDs and architecture decisions. Facilitated results-oriented meetings for Cloud and bare metal migrations. Led DevOps, SecOps and FinOps teams as Scrum Master and Agile leader. Designed TOM HLD for a Rails production application and wrote detailed PaaS to IaaS replatforming guides. Deployed IaaS solutions for Rails production and staging environments with micro-services and security automation via Linux packages and Bash scripts. Built CI/CD pipelines with Jenkins and Capistrano, integrating automated antivirus scans and code quality analysis. Replatformed PHP applications to Rails, fully dockerized and set up IT monitoring with custom triggers and Webhook notifications.",
+          "role_fr": "Security Operations Manager (SecOps)",
+          "role_en": "Security Operations Manager",
+          "company": "BeforeAI",
+          "period": "2024 - 2025",
+          "location": "Remote",
+          "tags": ["secops", "architecture"],
+          "description_fr": "Pilotage des activités Security Operations et de la gestion des risques IT, avec un fort accent sur l’automatisation de la sécurité, la gestion des vulnérabilités et la conformité. Production de plus de 110 documents couvrant les bonnes pratiques de sécurité, les guides d’architecture, les principes de conception et les procédures opérationnelles, ainsi que validation de 20 politiques de sécurité critiques. Conception et déploiement d’un pipeline SecOps basé sur Jenkins pour automatiser les scans de vulnérabilités, la découverte de ports exposés, l’analyse du code et les contrôles SSL/TLS. Déploiement et exploitation de solutions XDR et HIDS, sécurisation des endpoints exposés et renforcement de la sécurité du MTA interne. Mise en œuvre de campagnes de phishing internes et de programmes de sensibilisation à la cybersécurité. Élaboration d’un Incident Response Plan (IRP) et contribution à l’amélioration de la capacité de réponse aux incidents. Préparation de la documentation de conformité et de readiness SOC 2, contribution aux travaux de préparation DORA et NIS2, réalisation d’évaluations des risques IT et production de rapports hebdomadaires de vulnérabilités à destination des équipes d’ingénierie. Négociation d’une réduction de 39 % des coûts d’une solution GRC intégrée.",
+          "description_en": "Led Security Operations and IT risk management activities with a strong focus on security automation, vulnerability management, incident readiness, and regulatory compliance. Produced more than 110 security documents covering best practices, architecture guidelines, design principles, and operational procedures, and contributed to the approval of 20 critical security policies. Designed and deployed a Jenkins-based SecOps pipeline automating vulnerability scanning, exposed-port discovery, code analysis, and SSL/TLS verification. Deployed and operated XDR and HIDS capabilities, secured exposed endpoints, and hardened the internal MTA infrastructure. Delivered internal phishing simulations and cybersecurity awareness initiatives. Developed an Incident Response Plan (IRP) and contributed to improving organizational incident response capabilities. Prepared SOC 2 readiness and compliance documentation, contributed to DORA and NIS2 readiness activities, performed IT risk assessments, and delivered weekly vulnerability reports to engineering teams. Negotiated a 39% reduction in the cost of an integrated GRC solution."
         },
         {
-          role_fr: "Architect CCoE Cloud",
-          role_en: "CCoE Cloud Architect",
-          company: "Crédit Agricole CIB (pour DevoTeam)",
-          period: "2022 - 2023",
-          location: "Paris, France",
-          description_fr:
-            "Conception de HLD pour les projets de migration Cloud et définition de bonnes pratiques pour la conteneurisation applicative. Animation de réunions orientées résultats pour accompagner les équipes métiers et techniques. Leader Agile et architecte Linux au sein du Cloud Center of Excellence.",
-          description_en:
-            "Designed HLDs for Cloud migration projects and defined best practices for application containerization. Facilitated results-oriented meetings supporting business and technical teams through Cloud migration. Acted as Agile leader and Linux architect within the Cloud Center of Excellence.",
+          "role_fr": "Directeur Technique (CTO)",
+          "role_en": "Chief Technology Officer (CTO)",
+          "company": "Naveco",
+          "period": "2023",
+          "location": "Lyon, France",
+          "tags": ["secops", "devops", "architecture", "development"],
+          "description_fr": "Pilotage technique et organisationnel des équipes DevOps, SecOps et FinOps dans un environnement Agile, avec mise en place du framework Agile, de Jira et Confluence. Production de plus de 40 pages de documentation couvrant les bonnes pratiques, les architectures HLD et les décisions d’architecture. Pilotage de migrations Cloud et bare metal au travers de réunions orientées résultats. Conception du HLD et du Target Operating Model (TOM) d’une application Rails en production. Conception de stratégies de replatforming PaaS vers IaaS et déploiement d’environnements IaaS de production et de staging intégrant des microservices. Mise en œuvre d’automatisations de sécurité à l’aide de packages Linux et de scripts Bash. Conception et déploiement de pipelines CI/CD Jenkins et Capistrano intégrant des contrôles security automatisés et de l’analyse de qualité du code. Replatforming d’une application PHP vers Rails, dockerisation de l’environnement de production et mise en place d’une solution de monitoring d’infrastructure avec déclencheurs personnalisés et notifications Webhook.",
+          "description_en": "Provided technical and organizational leadership across DevOps, SecOps, and FinOps teams within an Agile environment, implementing Agile practices, Jira, and Confluence. Produced more than 40 pages of technical documentation covering best practices, High-Level Designs (HLDs), and architectural decisions. Led outcome-driven Cloud and bare-metal migration initiatives. Designed the HLD and Target Operating Model (TOM) for a production Rails application. Developed PaaS-to-IaaS replatforming strategies and deployed production and staging IaaS environments incorporating microservices. Implemented security automation using Linux packages and custom Bash scripts. Designed and deployed Jenkins and Capistrano CI/CD pipelines integrating automated security scanning and code-quality analysis. Replatformed a PHP application to Rails, containerized the production application, and implemented infrastructure monitoring with custom triggers and Webhook-based notifications."
         },
         {
-          role_fr: "Directeur technique",
-          role_en: "CTO",
-          company: "Linkilab",
-          period: "2018 - 2022",
-          location: "Lyon, France",
-          description_fr:
-            "Mise en place du framework Agile avec Jira, pilotage des équipes DevOps, SecOps et FinOps en tant que Scrum Master et leader Agile. Conception et déploiement d'une solution IaaS pour la production Rails avec micro-services et automatisations de sécurité via packages Linux et scripts Bash. Pipelines CI/CD avec Capistrano et GitLab. Refonte complète d'une application PHP vers Rails : Stripe, AWS S3, Sendgrid, dashboard utilisateur, profils, notation, avantages premium, messagerie privée, facturation, devis, salon virtuel, support desk, administration et gestion multi-langues. Monitoring IT avec déclencheurs personnalisés et notifications Webhook.",
-          description_en:
-            "Rolled out Agile framework with Jira, leading DevOps, SecOps and FinOps teams as Scrum Master and Agile leader. Designed and deployed an IaaS solution for Rails production with micro-services and security automation via Linux packages and Bash scripts. Built CI/CD pipelines with Capistrano and GitLab. Overhauled a PHP application to Rails: Stripe, AWS S3, Sendgrid, user dashboard, profiles, rating system, premium benefits, private messaging, billing, quote modules, virtual lounge, support desk, admin features and multi-language support. Set up IT monitoring with custom triggers and Webhook notifications.",
+          "role_fr": "Architecte Cloud — Cloud Center of Excellence (CCoE)",
+          "role_en": "Cloud Architect — Cloud Center of Excellence (CCoE)",
+          "company": "Crédit Agricole CIB (pour DevoTeam)",
+          "period": "2022 - 2023",
+          "location": "Paris, France",
+          "tags": ["architecture"],
+          "description_fr": "Conception d’architectures High-Level Design (HLD) pour des projets de migration Cloud et définition de bonnes pratiques d’architecture et de conteneurisation applicative. Accompagnement des équipes métiers et techniques dans leurs trajectoires de migration Cloud et animation de réunions orientées résultats. Contribution aux activités du Cloud Center of Excellence en tant qu’architecte Linux et leader Agile, avec un focus sur la standardisation, la qualité d’architecture et l’industrialisation des environnements Cloud.",
+          "description_en": "Designed High-Level Architectures (HLDs) for Cloud migration initiatives and defined architectural and application-containerization best practices. Supported business and technical teams throughout Cloud migration programs and facilitated outcome-driven technical workshops. Contributed to Cloud Center of Excellence activities as a Linux Architect and Agile leader, with a focus on architectural standardization, engineering quality, and Cloud environment industrialization."
         },
+        {
+          "role_fr": "Directeur Technique (CTO)",
+          "role_en": "Chief Technology Officer (CTO)",
+          "company": "Linkilab",
+          "period": "2018 - 2022",
+          "location": "Lyon, France",
+          "tags": ["secops", "devops", "architecture", "development"],
+          "description_fr": "Direction technique et architecture de l’ensemble de la plateforme, avec pilotage des activités DevOps, SecOps et FinOps et mise en place des pratiques Agile en tant que Scrum Master et leader Agile. Conception et développement de bout en bout de l’application Ruby on Rails, depuis l’architecture applicative et le modèle de données jusqu’aux fonctionnalités métier, aux intégrations externes et au déploiement en production. Refonte complète de l’application PHP existante vers une architecture Ruby on Rails moderne et évolutive, intégrant notamment Stripe, AWS S3 et SendGrid. Conception et déploiement de l’infrastructure IaaS de production, incluant une architecture microservices et des mécanismes d’automatisation et de sécurisation basés sur Linux et Bash. Conception et industrialisation des pipelines CI/CD avec Capistrano et GitLab, ainsi que des processus d’automatisation et de contrôle de la qualité logicielle. Mise en place de solutions de monitoring et d’observabilité de l’infrastructure avec déclencheurs personnalisés et notifications Webhook. Développement des principaux composants fonctionnels de la plateforme : tableaux de bord utilisateurs, profils, système de notation, fonctionnalités premium, messagerie privée, facturation et devis, salon virtuel, support desk, administration et gestion multilingue.", "description_en": "Provided technical leadership and end-to-end architecture ownership across the platform, leading DevOps, SecOps, and FinOps activities while implementing Agile practices as Scrum Master and Agile leader. Architected and developed the entire Ruby on Rails application end to end, covering application architecture, data models, business functionality, external integrations, and production deployment. Fully re-engineered the existing PHP application into a modern, scalable Ruby on Rails architecture, integrating services including Stripe, AWS S3, and SendGrid. Designed and deployed the production IaaS infrastructure, including a microservices architecture and Linux/Bash-based security and infrastructure automation. Designed and industrialized CI/CD pipelines using Capistrano and GitLab, together with automation and software quality control processes. Implemented infrastructure monitoring and observability with custom triggers and Webhook-based notifications. Architected and delivered the platform’s core capabilities, including user dashboards, profiles, rating systems, premium features, private messaging, invoicing and quotations, virtual salon functionality, support desk, administration, and multilingual support."
+        },
+        {
+          "role_fr": "Creative — Formation & Support Technique",
+          "role_en": "Creative — Technical Training & Support",
+          "company": "Apple",
+          "period": "2010 - 2013",
+          "location": "California, United States",
+          "description_fr": "Formation et accompagnement technologique personnalisés auprès de clients professionnels et particuliers sur les produits, services et logiciels Apple. Animation de formations individuelles et collectives couvrant macOS, iOS, les applications Apple et les environnements numériques. Support technique avancé auprès du Genius Bar pour la résolution de problèmes complexes sur Mac et iPhone, incluant le diagnostic système, les problèmes liés aux fichiers et configurations utilisateur, la récupération de macOS et la récupération d’iPhone. Analyse et résolution de problématiques techniques complexes nécessitant une investigation approfondie au niveau système.",
+          "description_en": "Provided personalized technology training and technical support to business and private clients across Apple products, services, and software. Delivered one-to-one and group training covering macOS, iOS, Apple applications, and digital workflows. Provided advanced technical support through the Genius Bar for complex Mac and iPhone issues, including system diagnostics, user-level file and configuration issues, macOS recovery, and iPhone recovery. Investigated and resolved complex technical problems requiring in-depth system-level analysis and troubleshooting."
+        },
+        {
+          "role_fr": "Responsable de Magasin",
+          "role_en": "Store Manager",
+          "company": "Planet Funk",
+          "period": "2009 - 2010",
+          "location": "California, United States",
+          "description_fr": "Gestion des opérations quotidiennes d’une boutique de prêt-à-porter haut de gamme, incluant la gestion des stocks et inventaires, les ventes, la relation client et la planification des équipes. Encadrement du personnel, gestion des horaires et maintien des standards de présentation et de service. Développement d’une expérience client personnalisée auprès d’une clientèle haut de gamme et internationale.",
+          "description_en": "Managed the day-to-day operations of a high-end fashion retail store, including inventory management, sales, customer service, and workforce scheduling. Supervised staff, managed shift coverage and working hours, and maintained high merchandising and service standards. Delivered a highly personalized customer experience to a premium and international clientele."
+        },
+        {
+          "role_fr": "Consultant Indépendant — IT, Architecture Systèmes & Cybersécurité",
+          "role_en": "Independent IT Consultant — Systems Architecture & Cybersecurity",
+          "company": "IT Consultant & Systems Architect",
+          "period": "2006 - Current",
+          "location": "United States - France",
+          "tags": ["secops", "devops", "architecture", "development"],
+          "description_fr": "Consultant indépendant spécialisé en architecture Linux, ingénierie logicielle, infrastructure, réseaux et cybersécurité. Conception, déploiement et sécurisation de solutions techniques sur mesure, depuis les environnements VMware et les serveurs dédiés jusqu’aux infrastructures critiques, aux architectures distribuées et aux plateformes d’observabilité. Conseil auprès de clients professionnels et institutionnels dans des environnements exigeants, notamment en Biotech, R&D, services notariaux, expertise comptable, éducation, services publics britanniques et administrations françaises. Intervention de bout en bout : analyse des besoins, conseil en architecture, conception, développement, déploiement, automatisation, security hardening, monitoring, troubleshooting et support opérationnel. Expérience transverse permettant d’assurer la continuité entre architecture, infrastructure, développement, opérations et sécurité.",
+          "description_en": "Independent IT consultant specializing in Linux architecture, software engineering, infrastructure, networking, and cybersecurity. Design, deployment, automation, and security hardening of tailored technical solutions ranging from VMware environments and custom-built servers to critical infrastructure, distributed architectures, and observability platforms. Advising professional and institutional clients across demanding environments including Biotech, R&D, notarial services, accounting and professional advisory firms, education, UK public services, and French public administration. Providing end-to-end technical expertise across requirements analysis, architectural consulting, design, development, deployment, automation, security hardening, monitoring, troubleshooting, and operational support. Strong cross-functional experience bridging architecture, infrastructure, software engineering, operations, and security."
+        }
       ];
 
       const technologies = [
@@ -1001,8 +1754,9 @@
           startYear: 2006,
           usage: 100,
           desc_fr:
-            "Conception et gestion d'architectures Linux robustes et scalables pour des environnements de production critiques.",
-          desc_en: "Designed and managed robust, scalable Linux architectures for critical production environments.",
+            "Conçu d'innombrables architectures Linux sécurisées, résilientes et évolutives pour des environnements de production, en sélectionnant pour chaque client la distribution la mieux adaptée à ses besoins pour sa stabilité, sa souplesse et son contrôle approfondi du système.",
+          desc_en:
+            "Designed countless secure, resilient and scalable Linux architectures for production environments, selecting the Linux distribution best suited to each client's needs for its stability, flexibility and deep system-level control.",
         },
         {
           name: "Proxmox",
@@ -1010,8 +1764,9 @@
           startYear: 2016,
           usage: 100,
           desc_fr:
-            "Déploiement et gestion d'un hyperviseur open-source pour la virtualisation complète avec haute disponibilité.",
-          desc_en: "Deployed and managed an open-source hypervisor for full virtualization with high availability.",
+            "Déployé de nombreux environnements Proxmox pour consolider les machines virtuelles et les conteneurs, en adaptant l'architecture aux besoins de chaque client grâce à sa flexibilité open source, son intégration ZFS et ses fonctions de réplication, de sauvegarde et de haute disponibilité.",
+          desc_en:
+            "Deployed numerous Proxmox environments to consolidate virtual machines and containers, adapting each architecture to the client's requirements through its open-source flexibility, ZFS integration and replication, backup and high-availability capabilities.",
         },
         {
           name: "VMWare",
@@ -1019,8 +1774,9 @@
           startYear: 2010,
           usage: 5,
           desc_fr:
-            "Utilisation de VMware pour la gestion et l'orchestration d'infrastructures virtualisées en entreprise.",
-          desc_en: "Used VMware to manage and orchestrate enterprise virtualized infrastructure.",
+            "Administré diverses infrastructures VMware pour héberger des systèmes d'entreprise et accompagner des migrations, en le sélectionnant lorsque les clients avaient besoin d'une plateforme mature, d'une gestion centralisée et d'un large écosystème professionnel.",
+          desc_en:
+            "Administered various VMware infrastructures to host enterprise systems and support migrations, selecting it when clients needed a mature platform, centralized management and a broad professional ecosystem.",
         },
         {
           name: "Terraform",
@@ -1028,213 +1784,261 @@
           startYear: 2022,
           usage: 10,
           desc_fr:
-            "Utilisation de Terraform pour la gestion déclarative et l'automatisation des ressources cloud et on-premise.",
-          desc_en: "Used Terraform to declaratively manage and automate cloud and on-premise resources.",
+            "Défini des environnements cloud et sur site sous forme de code pour plusieurs projets, en utilisant Terraform lorsque les clients avaient besoin de déploiements reproductibles, traçables et cohérents entre plusieurs fournisseurs.",
+          desc_en:
+            "Defined cloud and on-premises environments as code across multiple projects, using Terraform when clients needed deployments that were reproducible, traceable and consistent across multiple providers.",
         },
 
-        // =====================
         // SecOps
-        // =====================
-
         {
           name: "Greenbone GVM",
           category: "secops",
           startYear: 2023,
           usage: 100,
-          desc_fr: "Plateforme de gestion de vulnérabilités utilisée pour les scans et la remédiation.",
-          desc_en: "Vulnerability management platform used for scanning and remediation."
+          desc_fr:
+            "Réalisé de nombreuses campagnes d'analyse de vulnérabilités pour différents environnements, en choisissant Greenbone GVM lorsque les équipes avaient besoin de centraliser les scans, de hiérarchiser les risques et de suivre la remédiation.",
+          desc_en:
+            "Ran numerous vulnerability assessment campaigns across different environments, choosing Greenbone GVM when teams needed to centralize scans, prioritize risks and track remediation.",
         },
         {
           name: "Nmap",
           category: "secops",
           startYear: 2016,
           usage: 100,
-          desc_fr: "Scanner réseau avancé pour la découverte de services, ports et topologies réseau.",
-          desc_en: "Advanced network scanner for service discovery, ports and network topology mapping."
+          desc_fr:
+            "Cartographié d'innombrables réseaux, hôtes, ports et services exposés lors d'audits et de contrôles de surface d'attaque, en privilégiant Nmap pour sa rapidité, sa fiabilité et ses capacités avancées de détection.",
+          desc_en:
+            "Mapped countless networks, hosts, ports and exposed services during audits and attack-surface reviews, choosing Nmap for its speed, reliability and advanced detection capabilities.",
         },
         {
           name: "Wireshark",
           category: "secops",
           startYear: 2016,
           usage: 100,
-          desc_fr: "Analyseur de paquets réseau pour inspection approfondie du trafic.",
-          desc_en: "Network packet analyzer for deep traffic inspection."
+          desc_fr:
+            "Analysé des communications réseau pour diagnostiquer des incidents, des erreurs applicatives et des comportements suspects, en utilisant Wireshark lorsque l'analyse détaillée des paquets était nécessaire.",
+          desc_en:
+            "Analyzed network communications to diagnose incidents, application errors and suspicious behavior, using Wireshark when detailed packet-level analysis was required.",
         },
         {
           name: "tcpdump",
           category: "secops",
           startYear: 2018,
           usage: 100,
-          desc_fr: "Capture et analyse de trafic réseau en ligne de commande.",
-          desc_en: "Command-line network traffic capture and analysis tool."
+          desc_fr:
+            "Capturé du trafic directement sur des serveurs Linux lors de diagnostics et d'incidents, en choisissant tcpdump pour sa disponibilité native, sa légèreté et son efficacité depuis la ligne de commande.",
+          desc_en:
+            "Captured traffic directly on Linux servers during troubleshooting and incident response, choosing tcpdump for its native availability, lightweight operation and command-line efficiency.",
         },
         {
           name: "Hydra",
           category: "secops",
           startYear: 2021,
           usage: 70,
-          desc_fr: "Outil de brute-force pour tests d'authentification multi-services.",
-          desc_en: "Brute-force tool for multi-service authentication testing."
+          desc_fr:
+            "Évaluation de la robustesse des mécanismes d’authentification sur différents services dans le cadre de tests de sécurité autorisés, à l’aide de tests automatisés de validation des identifiants afin d’évaluer la résistance des mots de passe, des contrôles d’authentification et des attaques par force brute.",
+          desc_en:
+            "Assessed the resilience of authentication mechanisms across multiple services during authorized security testing, using automated credential testing to evaluate password strength, authentication controls, and resistance to brute-force attacks.",
         },
         {
           name: "John the Ripper",
           category: "secops",
           startYear: 2021,
           usage: 70,
-          desc_fr: "Outil de cracking de mots de passe et d'audit de hash.",
-          desc_en: "Password cracking and hash auditing tool."
+          desc_fr:
+            "Audité la robustesse de mots de passe à partir de condensats contrôlés, en choisissant John the Ripper pour sa polyvalence, ses règles de cassage et son intégration aux audits de sécurité.",
+          desc_en:
+            "Audited password strength from controlled hashes, choosing John the Ripper for its flexibility, cracking rules and suitability for security assessments.",
         },
         {
           name: "Hashcat",
           category: "secops",
           startYear: 2021,
           usage: 70,
-          desc_fr: "Cracking de mots de passe accéléré GPU pour audits de sécurité.",
-          desc_en: "GPU-accelerated password cracking for security auditing."
+          desc_fr:
+            "Effectué des tests de résistance des mots de passe sur différents volumes de condensats, en privilégiant Hashcat lorsque l'accélération GPU permettait d'obtenir des résultats plus rapidement.",
+          desc_en:
+            "Performed password-resilience testing across different hash volumes, choosing Hashcat when GPU acceleration was needed to obtain results more quickly.",
         },
         {
           name: "Aircrack-ng",
           category: "secops",
           startYear: 2018,
           usage: 20,
-          desc_fr: "Suite d'audit de sécurité Wi-Fi pour analyse et tests d'intrusion.",
-          desc_en: "Wi-Fi security auditing suite for analysis and penetration testing."
+          desc_fr:
+            "Évalué la sécurité de plusieurs réseaux Wi-Fi et la robustesse de leurs mécanismes d'accès, en utilisant Aircrack-ng pour ses fonctions spécialisées d'analyse et de test sans fil.",
+          desc_en:
+            "Assessed the security of several Wi-Fi networks and the resilience of their access controls, using Aircrack-ng for its specialized wireless analysis and testing capabilities.",
         },
         {
           name: "OpenVAS",
           category: "secops",
           startYear: 2023,
           usage: 90,
-          desc_fr: "Scanner de vulnérabilités réseau pour audits de sécurité.",
-          desc_en: "Network vulnerability scanner for security audits."
+          desc_fr:
+            "Automatisé des analyses de vulnérabilités réseau dans différents environnements, en choisissant OpenVAS pour sa large couverture de contrôles, ses analyses planifiées et ses rapports structurés.",
+          desc_en:
+            "Automated network vulnerability assessments across different environments, choosing OpenVAS for its broad test coverage, scheduled scans and structured reporting.",
         },
         {
           name: "Burp Suite",
           category: "secops",
           startYear: 2018,
           usage: 50,
-          desc_fr: "Suite de test de sécurité applicative web (pentesting) utilisée en profondeur.",
-          desc_en: "Web application security testing suite used extensively for pentesting."
+          desc_fr:
+            "Testé de nombreuses applications web pour détecter des défauts d'authentification, de contrôle d'accès et de validation des entrées, en utilisant Burp Suite pour intercepter, modifier et rejouer précisément les requêtes HTTP.",
+          desc_en:
+            "Tested numerous web applications for authentication, access-control and input-validation weaknesses, using Burp Suite to precisely intercept, modify and replay HTTP requests.",
         },
         {
           name: "Charmeleon Honeypot",
           category: "secops",
           startYear: 2022,
           usage: 30,
-          desc_fr: "Outil de sécurité utilisé pour des analyses et tests spécialisés.",
-          desc_en: "Security tool used for specialized analysis and testing."
+          desc_fr:
+            "Déployé des environnements leurres spécialisés pour observer des comportements malveillants, en utilisant Charmeleon Honeypot lorsque des scénarios d'analyse ciblés nécessitaient un environnement contrôlé.",
+          desc_en:
+            "Deployed specialized decoy environments to observe malicious behavior, using Charmeleon Honeypot when targeted analysis scenarios required a controlled environment.",
         },
         {
           name: "T-Pot Honeypot",
           category: "secops",
           startYear: 2022,
           usage: 70,
-          desc_fr: "Plateforme honeypot multi-services pour la détection et l'analyse d'attaques.",
-          desc_en: "Multi-service honeypot platform for attack detection and analysis."
+          desc_fr:
+            "Mis en place des plateformes honeypot multiservices pour détecter et analyser les tentatives d'intrusion, en choisissant T-Pot pour regrouper plusieurs leurres et outils d'analyse dans une solution cohérente.",
+          desc_en:
+            "Deployed multi-service honeypot platforms to detect and analyze intrusion attempts, choosing T-Pot to combine multiple decoys and analysis tools in a coherent solution.",
         },
         {
           name: "MISP",
           category: "secops",
           startYear: 2022,
           usage: 80,
-          desc_fr: "Plateforme de threat intelligence pour partage et corrélation d'indicateurs.",
-          desc_en: "Threat intelligence platform for sharing and correlating indicators."
+          desc_fr:
+            "Centralisé, enrichi et corrélé des indicateurs de compromission pour différentes équipes de sécurité, en choisissant MISP pour structurer le renseignement sur les menaces et faciliter son partage.",
+          desc_en:
+            "Centralized, enriched and correlated indicators of compromise for different security teams, choosing MISP to structure threat intelligence and facilitate information sharing.",
         },
         {
           name: "OWASP ZAP",
           category: "secops",
           startYear: 2022,
           usage: 100,
-          desc_fr: "Scanner de sécurité applicatif web pour tests automatisés et manuels.",
-          desc_en: "Web application security scanner for automated and manual testing."
+          desc_fr:
+            "Intégré des contrôles de sécurité applicative dans plusieurs processus de test et pipelines CI/CD, en choisissant OWASP ZAP pour ses analyses automatisées, son modèle open source et ses fonctions de test manuel.",
+          desc_en:
+            "Integrated application security checks into multiple testing processes and CI/CD pipelines, choosing OWASP ZAP for its automated scans, open-source model and manual testing capabilities.",
         },
         {
           name: "Falco",
           category: "secops",
           startYear: 2025,
           usage: 100,
-          desc_fr: "Runtime security pour conteneurs et environnements cloud-native.",
-          desc_en: "Runtime security for containers and cloud-native environments."
+          desc_fr:
+            "Surveillé l'exécution de conteneurs dans des environnements cloud-native, en choisissant Falco lorsque la détection en temps réel des comportements anormaux et des appels système était nécessaire.",
+          desc_en:
+            "Monitored container runtime activity across cloud-native environments, choosing Falco when real-time detection of anomalous behavior and system calls was required.",
         },
         {
           name: "Suricata",
           category: "secops",
           startYear: 2021,
           usage: 30,
-          desc_fr: "IDS/IPS haute performance pour analyse du trafic réseau.",
-          desc_en: "High-performance IDS/IPS for network traffic analysis."
+          desc_fr:
+            "Déployé des règles IDS/IPS pour surveiller différents réseaux et détecter les signatures d'attaque, en utilisant Suricata pour son inspection performante et sa capacité à traiter des volumes importants de trafic.",
+          desc_en:
+            "Deployed IDS/IPS rules across different networks to detect attack signatures, using Suricata for its high-performance inspection and ability to process substantial traffic volumes.",
         },
         {
           name: "ClamAV",
           category: "secops",
           startYear: 2016,
           usage: 100,
-          desc_fr: "Moteur antivirus open-source pour analyse de fichiers et emails.",
-          desc_en: "Open-source antivirus engine for file and email scanning."
+          desc_fr:
+            "Mise en place de mécanismes automatisés de détection de logiciels malveillants sur différents flux de traitement de fichiers et de courriels, avec intégration des capacités antivirus aux serveurs Linux, aux infrastructures de messagerie et aux chaînes de traitement automatisées. Création et maintenance de signatures de détection personnalisées afin d’enrichir les capacités de détection et d’améliorer l’efficacité des analyses ultérieures.",
+          desc_en:
+            "Implemented automated malware scanning across file and email processing workflows, integrating antivirus capabilities into Linux servers, mail infrastructure, and automated processing pipelines. Developed and maintained custom detection signatures to extend threat recognition and improve the effectiveness of subsequent scans.",
         },
         {
           name: "VirusTotal",
           category: "secops",
           startYear: 2023,
           usage: 80,
-          desc_fr: "Plateforme d'analyse de fichiers et URLs pour détection de menaces.",
-          desc_en: "File and URL analysis platform for threat detection."
+          desc_fr:
+            "Enrichi des investigations portant sur des fichiers, domaines et URL suspects, en utilisant VirusTotal pour comparer rapidement les résultats de nombreux moteurs et accélérer la qualification des alertes.",
+          desc_en:
+            "Enriched investigations involving suspicious files, domains and URLs, using VirusTotal to quickly compare multiple engines and accelerate alert triage.",
         },
         {
           name: "Fail2Ban",
           category: "secops",
           startYear: 2016,
           usage: 100,
-          desc_fr: "Protection contre brute-force via bannissement automatique IP.",
-          desc_en: "Brute-force protection via automatic IP banning."
+          desc_fr:
+            "Protégé des services Linux exposés contre les tentatives répétées d'authentification, en choisissant Fail2Ban pour automatiser la détection et le bannissement temporaire des adresses IP malveillantes.",
+          desc_en:
+            "Protected exposed Linux services from repeated authentication attempts, choosing Fail2Ban to automate detection and temporary banning of malicious IP addresses.",
         },
         {
           name: "iptables",
           category: "secops",
           startYear: 2014,
           usage: 20,
-          desc_fr: "Filtrage réseau Linux bas niveau pour contrôle du trafic.",
-          desc_en: "Low-level Linux network filtering for traffic control."
+          desc_fr:
+            "Appliqué un filtrage réseau précis sur des systèmes Linux existants, en utilisant iptables lorsque la compatibilité avec les environnements historiques et la granularité des règles étaient prioritaires.",
+          desc_en:
+            "Applied precise network filtering on existing Linux systems, using iptables when compatibility with legacy environments and granular rules were priorities.",
         },
         {
           name: "nftables",
           category: "secops",
           startYear: 2018,
           usage: 100,
-          desc_fr: "Successeur moderne d'iptables pour filtrage réseau.",
-          desc_en: "Modern successor to iptables for network filtering."
+          desc_fr:
+            "Configuré des pare-feu Linux modernes pour segmenter les services et limiter les flux, en choisissant nftables pour sa syntaxe cohérente, sa gestion des ensembles et son intégration aux systèmes récents.",
+          desc_en:
+            "Configured modern Linux firewalls to segment services and restrict traffic, choosing nftables for its consistent syntax, set handling and integration with modern systems.",
         },
         {
           name: "Trivy",
           category: "secops",
           startYear: 2023,
           usage: 90,
-          desc_fr: "Scanner de vulnérabilités pour conteneurs et dépendances.",
-          desc_en: "Vulnerability scanner for containers and dependencies."
+          desc_fr:
+            "Scanné des images Docker, des dépendances et des configurations dans plusieurs pipelines CI/CD, en choisissant Trivy pour sa rapidité, sa faible empreinte et sa capacité à regrouper plusieurs contrôles.",
+          desc_en:
+            "Scanned Docker images, dependencies and configurations across multiple CI/CD pipelines, choosing Trivy for its speed, low overhead and ability to combine several checks.",
         },
         {
           name: "Keycloak",
           category: "secops",
           startYear: 2024,
           usage: 30,
-          desc_fr: "Solution IAM pour authentification et gestion des accès.",
-          desc_en: "IAM solution for authentication and access management."
+          desc_fr:
+            "Centralisé l'authentification et la fédération d'identités pour différentes applications, en évaluant Keycloak pour ses fonctions IAM open source, sa prise en charge d'OIDC et de SAML et sa gestion des rôles.",
+          desc_en:
+            "Centralized authentication and identity federation for different applications, evaluating Keycloak for its open-source IAM features, OIDC and SAML support and role management.",
         },
         {
           name: "OpenLDAP",
           category: "secops",
           startYear: 2024,
           usage: 30,
-          desc_fr: "Service d'annuaire LDAP pour gestion des identités.",
-          desc_en: "LDAP directory service for identity management."
+          desc_fr:
+            "Structuré des annuaires centralisés pour les identités et les groupes d'infrastructure, en utilisant OpenLDAP pour son interopérabilité et son intégration avec de nombreux services compatibles LDAP.",
+          desc_en:
+            "Structured centralized directories for infrastructure identities and groups, using OpenLDAP for its interoperability and integration with many LDAP-compatible services.",
         },
         {
           name: "auditd",
           category: "secops",
           startYear: 2018,
           usage: 100,
-          desc_fr: "Système d'audit Linux pour traçabilité des actions système.",
-          desc_en: "Linux auditing system for system activity traceability."
+          desc_fr:
+            "Tracé les actions sensibles sur différents systèmes Linux pour soutenir les investigations et les exigences de conformité, en choisissant auditd pour sa granularité et son intégration native.",
+          desc_en:
+            "Tracked sensitive actions across different Linux systems to support investigations and compliance requirements, choosing auditd for its granularity and native integration.",
         },
 
         // DevOps
@@ -1244,8 +2048,9 @@
           startYear: 2018,
           usage: 100,
           desc_fr:
-            "Utilisé Ansible pour automatiser le provisioning, la configuration et le déploiement d'applications sans agent.",
-          desc_en: "Used Ansible to automate provisioning, configuration and application deployment without agents.",
+            "Automatisé le provisionnement, le durcissement et le déploiement de serveurs pour de nombreux environnements, en choisissant Ansible pour son fonctionnement sans agent, sa lisibilité et la reproductibilité de ses playbooks.",
+          desc_en:
+            "Automated server provisioning, hardening and deployment across numerous environments, choosing Ansible for its agentless operation, readability and reproducible playbooks.",
         },
         {
           name: "Jenkins",
@@ -1253,8 +2058,9 @@
           startYear: 2016,
           usage: 100,
           desc_fr:
-            "Mis en place Jenkins pour automatiser les pipelines de build, test et déploiement en intégration continue.",
-          desc_en: "Set up Jenkins to automate build, test and deployment pipelines for continuous integration.",
+            "Construit des pipelines CI/CD combinant compilation, tests, analyses de code, contrôles de sécurité et déploiements, en choisissant Jenkins pour sa flexibilité et son vaste écosystème de plugins.",
+          desc_en:
+            "Built CI/CD pipelines combining builds, tests, code analysis, security checks and deployments, choosing Jenkins for its flexibility and extensive plugin ecosystem.",
         },
         {
           name: "Docker",
@@ -1262,9 +2068,9 @@
           startYear: 2016,
           usage: 100,
           desc_fr:
-            "Conteneurisé des applications avec Docker pour les packager avec leurs dépendances et les rendre portables.",
+            "Conteneurisé de nombreuses applications et leurs dépendances afin de fiabiliser les déploiements, en choisissant Docker pour sa portabilité, son isolation et la cohérence entre les environnements.",
           desc_en:
-            "Containerized applications with Docker to package them with their dependencies and make them portable.",
+            "Containerized numerous applications and their dependencies to make deployments reliable, choosing Docker for its portability, isolation and consistency across environments.",
         },
         {
           name: "Kubernetes",
@@ -1272,8 +2078,9 @@
           startYear: 2022,
           usage: 35,
           desc_fr:
-            "Utilisé Kubernetes pour orchestrer le déploiement, la mise à l'échelle et la gestion de conteneurs.",
-          desc_en: "Used Kubernetes to orchestrate container deployment, scaling and management.",
+            "Orchestré des conteneurs lorsque la disponibilité, la montée en charge et le déploiement automatisé étaient nécessaires, en utilisant Kubernetes pour sa gestion déclarative et son modèle cloud-native.",
+          desc_en:
+            "Orchestrated containers when availability, scaling and automated deployment were required, using Kubernetes for its declarative management and cloud-native model.",
         },
         {
           name: "Portainer",
@@ -1281,9 +2088,9 @@
           startYear: 2019,
           usage: 25,
           desc_fr:
-            "Déployé Portainer comme interface graphique pour simplifier l'administration des environnements Docker et Kubernetes.",
+            "Simplifié l'administration de plusieurs environnements Docker et Kubernetes, en choisissant Portainer pour fournir une visibilité opérationnelle et une gestion accessible depuis une interface web.",
           desc_en:
-            "Deployed Portainer as a graphical interface to simplify Docker and Kubernetes container administration.",
+            "Simplified the administration of multiple Docker and Kubernetes environments, choosing Portainer to provide operational visibility and accessible web-based management.",
         },
         {
           name: "Zabbix",
@@ -1291,8 +2098,9 @@
           startYear: 2015,
           usage: 100,
           desc_fr:
-            "Mis en place Zabbix pour le monitoring d'infrastructure avec alertes personnalisées et tableaux de bord en temps réel.",
-          desc_en: "Set up Zabbix for infrastructure monitoring with custom alerts and real-time dashboards.",
+            "Supervisé des serveurs, réseaux et services dans différents environnements, en choisissant Zabbix pour centraliser les seuils, les dépendances, les alertes personnalisées et l'historique des incidents.",
+          desc_en:
+            "Monitored servers, networks and services across different environments, choosing Zabbix to centralize thresholds, dependencies, custom alerts and incident history.",
         },
         {
           name: "Prometheus",
@@ -1300,8 +2108,9 @@
           startYear: 2018,
           usage: 25,
           desc_fr:
-            "Utilisé Prometheus pour collecter et analyser les métriques de temps à partir des cibles instrumentées.",
-          desc_en: "Used Prometheus to collect and analyze time-series metrics from instrumented targets.",
+            "Collecté des métriques d'infrastructure et d'applications pour suivre la performance et la capacité, en utilisant Prometheus pour son modèle orienté séries temporelles et ses intégrations cloud-native.",
+          desc_en:
+            "Collected infrastructure and application metrics to track performance and capacity, using Prometheus for its time-series model and cloud-native integrations.",
         },
         {
           name: "Grafana",
@@ -1309,8 +2118,9 @@
           startYear: 2018,
           usage: 25,
           desc_fr:
-            "Créé des tableaux de bord Grafana pour visualiser les métriques d'infrastructure et de performance.",
-          desc_en: "Built Grafana dashboards to visualize infrastructure and performance metrics.",
+            "Créé des tableaux de bord regroupant les métriques opérationnelles, de performance et de sécurité, en choisissant Grafana pour sa visualisation flexible et son intégration avec plusieurs sources de données.",
+          desc_en:
+            "Created dashboards combining operational, performance and security metrics, choosing Grafana for its flexible visualization and integration with multiple data sources.",
         },
         {
           name: "MinIO",
@@ -1318,9 +2128,9 @@
           startYear: 2020,
           usage: 80,
           desc_fr:
-            "Déployé MinIO comme solution de stockage objet haute performance compatible S3 pour le stockage distribué.",
+            "Déployé du stockage objet pour les sauvegardes, les fichiers et les artefacts applicatifs, en choisissant MinIO lorsque la compatibilité S3, l'hébergement maîtrisé et la performance étaient nécessaires.",
           desc_en:
-            "Deployed MinIO as a high-performance S3-compatible object storage solution for distributed storage.",
+            "Deployed object storage for backups, files and application artifacts, choosing MinIO when S3 compatibility, controlled hosting and performance were required.",
         },
         {
           name: "SemaphoreUI",
@@ -1328,9 +2138,9 @@
           startYear: 2020,
           usage: 100,
           desc_fr:
-            "Utilisé SemaphoreUI comme interface web pour Ansible, simplifiant l'exécution et la gestion des playbooks.",
+            "Centralisé l'exécution et le suivi des automatisations Ansible dans différents environnements, en choisissant SemaphoreUI pour son interface web, ses contrôles d'accès et sa visibilité opérationnelle.",
           desc_en:
-            "Used SemaphoreUI as a web interface for Ansible to simplify playbook execution and automation management.",
+            "Centralized Ansible automation execution and tracking across different environments, choosing SemaphoreUI for its web interface, access controls and operational visibility.",
         },
 
         // Development
@@ -1340,8 +2150,9 @@
           startYear: 2014,
           usage: 25,
           desc_fr:
-            "Développé des applications web principalement avec Ruby on Rails, en production pendant plusieurs années.",
-          desc_en: "Built web applications primarily with Ruby on Rails, running in production for several years.",
+            "Développé de nombreuses applications web Ruby on Rails intégrant espaces utilisateurs, facturation, messagerie et administration, en choisissant Rails pour ses conventions, son écosystème et sa rapidité de développement.",
+          desc_en:
+            "Built numerous Ruby on Rails web applications with user areas, billing, messaging and administration, choosing Rails for its conventions, ecosystem and development speed.",
         },
         {
           name: "Go",
@@ -1349,16 +2160,19 @@
           startYear: 2022,
           usage: 80,
           desc_fr:
-            "Développé des outils et services en Go, tirant parti de sa performance et de sa gestion native de la concurrence.",
-          desc_en: "Built tools and services in Go, leveraging its performance and native concurrency handling.",
+            "Conception et développement de logiciels et de services d’infrastructure hautes performances pour des environnements nécessitant rapidité, concurrence et fiabilité opérationnelle. Développement d’API et d’interfaces de services sur mesure pour intégrer les composants d’infrastructure, automatiser les processus et exposer les fonctionnalités opérationnelles à d’autres systèmes. Conception de solutions efficaces et évolutives adaptées aux environnements d’infrastructure complexes et de production.",
+          desc_en:
+            "Designed and developed high-performance infrastructure software and services for environments requiring speed, concurrency, and operational reliability. Built custom APIs and service interfaces to integrate infrastructure components, automate workflows, and expose operational capabilities to other systems. Focused on efficient, scalable solutions for complex infrastructure and production environments.",
         },
         {
           name: "Python",
           category: "development",
           startYear: 2015,
           usage: 35,
-          desc_fr: "Écrit des scripts Python pour l'automatisation, le scripting système et l'analyse de données.",
-          desc_en: "Wrote Python scripts for automation, system scripting and data analysis.",
+          desc_fr:
+            "Développé des scripts pour automatiser des contrôles, transformer des données et intégrer des API, en choisissant Python pour sa lisibilité, son écosystème riche et sa rapidité de développement.",
+          desc_en:
+            "Developed scripts to automate checks, transform data and integrate APIs, choosing Python for its readability, rich ecosystem and rapid development.",
         },
         {
           name: "Bash Scripting",
@@ -1366,8 +2180,9 @@
           startYear: 2010,
           usage: 100,
           desc_fr:
-            "Écrit des scripts Bash pour l'automatisation des tâches système, les déploiements et les opérations quotidiennes.",
-          desc_en: "Wrote Bash scripts for system task automation, deployments and daily operations.",
+            "Écrit d'innombrables scripts Bash pour automatiser les déploiements, le durcissement Linux, les sauvegardes et les opérations récurrentes, en choisissant Bash pour sa disponibilité native et son accès direct aux outils système.",
+          desc_en:
+            "Wrote countless Bash scripts to automate deployments, Linux hardening, backups and recurring operations, choosing Bash for its native availability and direct access to system tools.",
         },
       ];
 
@@ -1381,13 +2196,22 @@
 
       function renderTechnologies(filter = "all") {
         const techGrid = document.getElementById("techGrid");
+
+        // Remember which tech cards were expanded (by name) so we can restore after re-render
+        const expandedNames = new Set();
+        techGrid.querySelectorAll(".tech-item.expanded").forEach((item) => {
+          const nameEl = item.querySelector(".tech-name");
+          if (nameEl) expandedNames.add(nameEl.textContent.trim());
+        });
+
         techGrid.innerHTML = "";
 
         const filtered = filter === "all" ? technologies : technologies.filter((t) => t.category === filter);
 
         const maxExperience = getMaxExperience();
+        const toRender = showAllTechs ? filtered : filtered.slice(0, TECH_PAGE_SIZE);
 
-        filtered.forEach((tech, index) => {
+        toRender.forEach((tech, index) => {
           const experienceYears = calculateExperienceYears(tech.startYear);
           const experiencePercent = (experienceYears / maxExperience) * 100;
 
@@ -1433,7 +2257,105 @@
                 `;
 
           techGrid.appendChild(techItem);
+
+          // Restore expanded state if this tech was open before
+          if (expandedNames.has(tech.name)) {
+            const details = techItem.querySelector(".tech-details");
+            techItem.classList.add("expanded");
+            // Use requestAnimationFrame so scrollHeight is accurate after DOM insert
+            requestAnimationFrame(() => {
+              details.style.maxHeight = details.scrollHeight + "px";
+            });
+          }
         });
+
+        // Show more / Show less button
+        const showMoreContainer = document.getElementById("showMoreContainer");
+        const showMoreBtn = document.getElementById("showMoreTechs");
+        if (filtered.length > TECH_PAGE_SIZE) {
+          showMoreContainer.style.display = "block";
+          showMoreBtn.textContent = showAllTechs
+            ? (currentLanguage === "fr" ? "Voir moins" : "Show less")
+            : (currentLanguage === "fr" ? "Voir plus" : "Show more");
+          showMoreBtn.onclick = () => {
+            showAllTechs = !showAllTechs;
+            renderTechnologies(filter);
+          };
+        } else {
+          showMoreContainer.style.display = "none";
+        }
+      }
+
+      function renderCertifications(filter = "all") {
+        const certGrid = document.getElementById("certGrid");
+        certGrid.innerHTML = "";
+
+        const filtered =
+          filter === "all" ? certifications : certifications.filter((c) => c.category === filter);
+
+        const toRender = showAllCerts ? filtered : filtered.slice(0, CERT_PAGE_SIZE);
+
+        toRender.forEach((cert) => {
+          const name = currentLanguage === "fr" ? cert.name_fr : cert.name_en;
+          const cta = currentLanguage === "fr" ? "Demander le certificat ↗" : "Request certificate ↗";
+          const categoryLabel =
+            currentLanguage === "fr" ? getCategoryNameFr(cert.category) : getCategoryNameEn(cert.category);
+
+          const card = document.createElement("a");
+          card.className = "cert-card";
+          card.href = cert.driveUrl;
+          card.target = "_blank";
+          card.rel = "noopener noreferrer";
+          card.title = currentLanguage === "fr" ? "Demander l'accès au certificat" : "Request access to certificate";
+
+          const defaultBadgeHtml = `
+            <div class="cert-badge-default" aria-hidden="true">
+              <i class="fas fa-certificate"></i>
+              <span>Certificate</span>
+            </div>
+          `;
+
+          const badgeHtml = cert.image
+            ? `<img class="cert-badge" src="${cert.image}" alt="${cert.code || ""} - ${name}" />`
+            : defaultBadgeHtml;
+
+          card.innerHTML = `
+            ${badgeHtml}
+            <span class="category-label category-${cert.category}" style="margin-bottom: 12px;">${categoryLabel}</span>
+            <div class="cert-title">${name}</div>
+            <div class="cert-issuer">${cert.issuer}${cert.code ? " · " + cert.code : ""}</div>
+            <span class="cert-cta">${cta}</span>
+          `;
+
+          // If an image was provided but fails to load, swap to default badge
+          const img = card.querySelector("img.cert-badge");
+          if (img) {
+            img.addEventListener("error", function () {
+              this.outerHTML = defaultBadgeHtml;
+            });
+          }
+
+          certGrid.appendChild(card);
+        });
+
+        const showMoreContainer = document.getElementById("showMoreCertsContainer");
+        const showMoreBtn = document.getElementById("showMoreCerts");
+        if (filtered.length > CERT_PAGE_SIZE) {
+          showMoreContainer.style.display = "block";
+          showMoreBtn.textContent = showAllCerts
+            ? currentLanguage === "fr"
+              ? "Voir moins"
+              : "Show less"
+            : currentLanguage === "fr"
+              ? "Voir plus"
+              : "Show more";
+          showMoreBtn.onclick = () => {
+            showAllCerts = !showAllCerts;
+            renderCertifications(filter);
+          };
+        } else {
+          showMoreContainer.style.display = "none";
+        }
       }
 
       function renderExperience() {
@@ -1446,19 +2368,31 @@
           const role = exp[roleKey];
           const description = exp[descKey];
 
+          const tags = Array.isArray(exp.tags) ? exp.tags : [];
+          const tagsHtml = tags.length
+            ? `<div class="experience-tags">${tags
+                .map((tag) => {
+                  const label =
+                    currentLanguage === "fr" ? getCategoryNameFr(tag) : getCategoryNameEn(tag);
+                  return `<span class="category-label category-${tag}">${label}</span>`;
+                })
+                .join("")}</div>`
+            : "";
+
           const item = document.createElement("div");
           item.className = "experience-item";
           item.innerHTML = `
-                    <div class="experience-header">
-                        <div>
-                            <div class="experience-company">${exp.company}</div>
-                            <div class="experience-title">${role}</div>
-                            <div class="experience-period">${exp.period}</div>
-                            <div class="experience-location">${exp.location}</div>
-                        </div>
-                    </div>
-                    <div class="experience-description">${description}</div>
-                `;
+            <div class="experience-header">
+              <div>
+                <div class="experience-company">${exp.company}</div>
+                <div class="experience-title">${role}</div>
+                <div class="experience-period">${exp.period}</div>
+                <div class="experience-location">${exp.location}</div>
+                ${tagsHtml}
+              </div>
+            </div>
+            <div class="experience-description">${description}</div>
+          `;
           container.appendChild(item);
         });
       }
@@ -1469,6 +2403,7 @@
           secops: "SecOps",
           devops: "DevOps",
           development: "Développement",
+          other: "Autres",
         };
         return map[category] || category;
       }
@@ -1479,6 +2414,7 @@
           secops: "SecOps",
           devops: "DevOps",
           development: "Development",
+          other: "Other",
         };
         return map[category] || category;
       }
@@ -1522,25 +2458,63 @@
         });
 
         // Re-render dynamic content
-        const activeFilter = document.querySelector(".filter-btn.active").getAttribute("data-filter");
-        renderTechnologies(activeFilter);
+        const activeTechFilterBtn = document.querySelector("#techFilterButtons .filter-btn.active");
+        const activeTechFilter = activeTechFilterBtn ? activeTechFilterBtn.getAttribute("data-filter") : "all";
+        renderTechnologies(activeTechFilter);
+
+        const activeCertFilterBtn = document.querySelector("#certFilterButtons .filter-btn.active");
+        const activeCertFilter = activeCertFilterBtn ? activeCertFilterBtn.getAttribute("data-filter") : "all";
+        renderCertifications(activeCertFilter);
+
         renderExperience();
 
-        // Update button texts
-        document.querySelectorAll(".filter-btn").forEach((btn) => {
+        // Update filter button texts (exclude show-more buttons)
+        document.querySelectorAll("#techFilterButtons .filter-btn, #certFilterButtons .filter-btn").forEach((btn) => {
           btn.textContent = btn.getAttribute(`data-${lang}`);
         });
       }
 
-      // Event listeners for filter buttons
-      document.querySelectorAll(".filter-btn").forEach((btn) => {
+      // Event listeners for technology filter buttons
+      document.querySelectorAll("#techFilterButtons .filter-btn").forEach((btn) => {
         btn.addEventListener("click", (e) => {
-          document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll("#techFilterButtons .filter-btn").forEach((b) => b.classList.remove("active"));
           e.target.classList.add("active");
           const filter = e.target.getAttribute("data-filter");
+          showAllTechs = false;
           renderTechnologies(filter);
         });
       });
+
+      // Event listeners for certification filter buttons
+      document.querySelectorAll("#certFilterButtons .filter-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          document.querySelectorAll("#certFilterButtons .filter-btn").forEach((b) => b.classList.remove("active"));
+          e.target.classList.add("active");
+          const filter = e.target.getAttribute("data-filter");
+          showAllCerts = false;
+          renderCertifications(filter);
+        });
+      });
+
+      // Counts for filters
+      function updateFilterCounts(containerId, items) {
+        const counts = { all: items.length, architecture: 0, secops: 0, devops: 0, development: 0, other: 0 };
+        items.forEach((item) => {
+          if (counts[item.category] !== undefined) counts[item.category]++;
+        });
+
+        document.querySelectorAll(`#${containerId} .filter-btn`).forEach((btn) => {
+          const filter = btn.getAttribute("data-filter");
+          const baseFr = btn.getAttribute("data-fr");
+          const baseEn = btn.getAttribute("data-en");
+          const n = counts[filter] ?? 0;
+          btn.setAttribute("data-fr", `${baseFr.replace(/\s*\(\d+\)$/, "")} (${n})`);
+          btn.setAttribute("data-en", `${baseEn.replace(/\s*\(\d+\)$/, "")} (${n})`);
+          btn.textContent = currentLanguage === "fr"
+            ? btn.getAttribute("data-fr")
+            : btn.getAttribute("data-en");
+        });
+      }
 
       // Language toggle
       document.querySelectorAll(".lang-btn").forEach((btn) => {
@@ -1550,6 +2524,9 @@
       });
 
       // Initial render
+      // Apply counts, then first render
+      updateFilterCounts("techFilterButtons", technologies);
+      updateFilterCounts("certFilterButtons", certifications);
       switchLanguage("fr");
     </script>
     <!-- Rolling text segment -->
