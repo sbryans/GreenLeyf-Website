@@ -501,8 +501,8 @@
       .itl-iconbtn {
         width: 42px; height: 42px; border-radius: 14px; cursor: pointer;
         display: inline-flex; align-items: center; justify-content: center; font-size: 1rem;
-        color: #cbd5e1; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
-        backdrop-filter: blur(8px); transition: all 0.25s ease;
+        color: #cbd5e1; background: rgba(14, 19, 29, 0.88); border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(10px); transition: all 0.25s ease;
       }
       .itl-iconbtn:hover { color: #fff; transform: translateY(-2px); background: rgba(255, 255, 255, 0.12); }
       .itl-close:hover { background: #f43f5e; border-color: #f43f5e; transform: rotate(90deg); }
@@ -757,6 +757,199 @@
         .itl-permis { grid-template-columns: 1fr; text-align: center; justify-items: center; }
       }
 
+
+      /* ---------- Vues (accueil, CE2, CM1, codeurs) ---------- */
+      .itl-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+      .itl-view { display: none; flex: 1; min-height: 0; flex-direction: column; }
+      .itl-view.is-active { display: flex; animation: itlIn 0.5s ease both; }
+      .itl-view.itl-scroll { overflow-y: auto; scroll-behavior: smooth; }
+      .itl-view.itl-scroll.is-active { display: block; }
+      .itl-view.itl-scroll::-webkit-scrollbar { width: 10px; }
+      .itl-view.itl-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+      .itl-body.itl-body-flow { overflow: visible; flex: none; padding-top: 10px; }
+      .itl-view:not([data-view="hub"]) .itl-hero { padding-top: 78px; }
+
+      .itl-back {
+        position: absolute; top: 18px; left: 18px; z-index: 6; display: none; align-items: center; gap: 8px;
+        height: 42px; padding: 0 16px; border-radius: 14px; cursor: pointer; text-decoration: none;
+        font-family: var(--itl-kid); font-weight: 600; font-size: 0.92rem; color: #e6edf3;
+        background: rgba(14, 19, 29, 0.88); border: 1px solid rgba(255, 255, 255, 0.14); backdrop-filter: blur(10px);
+        transition: all 0.25s ease;
+      }
+      .itl-back:hover { background: rgba(40, 48, 62, 0.95); transform: translateX(-2px); }
+      .itl-overlay:not([data-view="hub"]) .itl-back { display: inline-flex; }
+
+      .itl-modal code { font-family: var(--mono); font-size: 0.86em; padding: 1px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); color: #e6edf3; }
+
+      /* ---------- Accueil ---------- */
+      .itl-hero-hub { padding-top: 56px; padding-bottom: 30px; }
+      .itl-title-xl { font-size: clamp(2.4rem, 6vw, 4.3rem); max-width: 720px; }
+      .itl-mascot.big { width: 230px; height: 230px; }
+      .itl-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+      .itl-stats div {
+        min-width: 120px; padding: 12px 18px; border-radius: 16px;
+        background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09);
+      }
+      .itl-stats b {
+        display: block; font-family: var(--itl-kid); font-size: 1.9rem; line-height: 1;
+        background: linear-gradient(120deg, var(--itl-mint), var(--itl-yellow)); -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .itl-stats span { font-size: 0.8rem; color: #9aa4b2; }
+
+      .itl-grades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .itl-grade {
+        position: relative; display: flex; flex-direction: column; gap: 8px; padding: 26px 24px 22px; border-radius: 26px; overflow: hidden;
+        text-decoration: none; color: #e6edf3; isolation: isolate;
+        background:
+          radial-gradient(420px 220px at 100% 0%, color-mix(in srgb, var(--g1) 28%, transparent), transparent 70%),
+          radial-gradient(380px 220px at 0% 100%, color-mix(in srgb, var(--g2) 22%, transparent), transparent 70%),
+          rgba(255, 255, 255, 0.03);
+        border: 1px solid color-mix(in srgb, var(--g1) 35%, transparent);
+        transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.25, 1.2), box-shadow 0.35s ease, border-color 0.35s ease;
+      }
+      .itl-grade::after {
+        content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 0.35s ease;
+        background: linear-gradient(135deg, color-mix(in srgb, var(--g1) 20%, transparent), color-mix(in srgb, var(--g2) 20%, transparent));
+      }
+      .itl-grade:hover { transform: translateY(-6px) rotate(-0.4deg); box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45), 0 0 40px color-mix(in srgb, var(--g1) 25%, transparent); border-color: var(--g1); }
+      .itl-grade:hover::after { opacity: 1; }
+      .itl-grade:focus-visible { outline: 3px solid var(--itl-yellow); outline-offset: 3px; }
+      .itl-grade-tag { align-self: flex-start; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; color: #0a0f18; background: var(--g1); font-weight: 700; }
+      .itl-grade-big {
+        font-family: var(--itl-kid); font-weight: 700; font-size: 4.2rem; line-height: 1; letter-spacing: -0.03em; margin-top: 6px;
+        background: linear-gradient(120deg, var(--g1), var(--g2)); -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .itl-grade-big i { font-size: 3.4rem; color: var(--g1); -webkit-text-fill-color: var(--g1); background: none; filter: drop-shadow(0 6px 18px color-mix(in srgb, var(--g1) 40%, transparent)); }
+      .itl-grade-name { font-family: var(--itl-kid); font-weight: 600; font-size: 1.3rem; color: #fff; }
+      .itl-grade-desc { color: #a9b4c3; font-size: 0.9rem; line-height: 1.65; flex: 1; }
+      .itl-grade-meta { font-size: 0.8rem; color: #cbd5e1; }
+      .itl-grade-meta i { color: var(--g1); margin: 0 2px; }
+      .itl-grade-go { margin-top: 6px; font-family: var(--itl-kid); font-weight: 600; color: var(--g1); display: inline-flex; gap: 8px; align-items: center; }
+      .itl-grade-go i { transition: transform 0.3s ease; }
+      .itl-grade:hover .itl-grade-go i { transform: translateX(5px); }
+
+      .itl-badge { display: inline-block; font-family: var(--mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.05em; padding: 3px 8px; border-radius: 6px; color: #0a0f18; white-space: nowrap; }
+      .b-ce2 { background: var(--itl-yellow); }
+      .b-cm1 { background: var(--itl-mint); }
+      .b-code { background: var(--itl-violet); }
+      .itl-legend-badges { display: flex; gap: 8px; margin-bottom: 12px; }
+
+      .itl-crcn { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 14px; }
+      .itl-domain {
+        border-radius: 20px; padding: 18px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent), rgba(255, 255, 255, 0.02));
+        border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+      }
+      .itl-domain-head { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+      .itl-domain-head .ic { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #0a0f18; background: var(--c); font-size: 1.05rem; box-shadow: 0 8px 22px color-mix(in srgb, var(--c) 35%, transparent); }
+      .itl-domain-head small { display: block; font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c); }
+      .itl-domain-head b { font-family: var(--itl-kid); font-weight: 600; font-size: 1.1rem; color: #fff; }
+      .itl-domain ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+      .itl-domain li { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 12px; background: rgba(0, 0, 0, 0.2); }
+      .itl-domain .code { font-family: var(--mono); font-size: 0.75rem; color: var(--c); font-weight: 600; }
+      .itl-domain .lab { font-size: 0.86rem; color: #cfd7e1; line-height: 1.35; }
+      .itl-domain .bdg { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+
+      .itl-path { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; padding-top: 26px; }
+      .itl-path::before { content: ""; position: absolute; top: 9px; left: 8px; right: 8px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--itl-yellow), var(--itl-mint), var(--itl-blue), var(--itl-violet), var(--itl-pink)); opacity: 0.6; }
+      .itl-path-step { position: relative; padding: 16px 14px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); }
+      .itl-path-dot { position: absolute; top: -24px; left: 14px; width: 16px; height: 16px; border-radius: 50%; background: #0b1018; border: 3px solid var(--c); }
+      .itl-path-step b { display: block; font-family: var(--itl-kid); font-weight: 600; color: #fff; font-size: 0.98rem; margin-bottom: 4px; }
+      .itl-path-step span { display: block; color: #9fabba; font-size: 0.82rem; line-height: 1.5; }
+      .itl-path-step em { display: inline-block; margin-top: 8px; font-style: normal; font-family: var(--mono); font-size: 0.66rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; color: #0a0f18; background: var(--c); }
+      .itl-path-step.is-ours { border-color: color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 10%, transparent); box-shadow: 0 0 30px color-mix(in srgb, var(--c) 18%, transparent); }
+      .itl-path-step.is-ours .itl-path-dot { background: var(--c); box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 25%, transparent); }
+
+      /* ---------- CM1 : diagnostic ---------- */
+      .itl-launch {
+        position: relative; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: 30px; border-radius: 24px; overflow: hidden;
+        background: radial-gradient(500px 260px at 100% 0%, rgba(96, 165, 250, 0.25), transparent 70%), radial-gradient(500px 260px at 0% 100%, rgba(110, 231, 197, 0.2), transparent 70%), rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(110, 231, 197, 0.35);
+      }
+      .itl-launch-title { font-family: var(--itl-kid); font-size: 1.9rem; color: #fff; margin-bottom: 8px; line-height: 1.1; }
+      .itl-launch-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+      .itl-launch-art { display: grid; grid-template-columns: repeat(2, 64px); gap: 10px; }
+      .itl-launch-art span { width: 64px; height: 64px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 1.9rem; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); animation: itlFloat 6s ease-in-out infinite; }
+      .itl-launch-art span:nth-child(2) { animation-delay: -1.5s; } .itl-launch-art span:nth-child(3) { animation-delay: -3s; } .itl-launch-art span:nth-child(4) { animation-delay: -4.5s; }
+      .itl-cta {
+        display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 16px; border: 0; cursor: pointer; text-decoration: none;
+        font-family: var(--itl-kid); font-weight: 600; font-size: 1.1rem; color: #0a0f18;
+        background: linear-gradient(120deg, var(--itl-mint), var(--itl-yellow)); box-shadow: 0 12px 30px rgba(110, 231, 197, 0.3);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .itl-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(110, 231, 197, 0.45); }
+      .itl-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      .itl-cta-sm { padding: 10px 18px; font-size: 0.95rem; border-radius: 13px; }
+      .itl-eval-missing { display: none; font-size: 0.85rem; color: var(--itl-yellow); font-family: var(--itl-kid); }
+      .itl-no-eval .itl-eval-link { display: none; }
+      .itl-no-eval .itl-eval-missing { display: inline; }
+
+      .itl-linkgen { padding: 20px; border-radius: 20px; background: rgba(255, 255, 255, 0.03); border: 1px dashed rgba(251, 191, 36, 0.4); }
+      .itl-linkgen-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+      .itl-linkgen label { display: flex; flex-direction: column; gap: 6px; font-family: var(--itl-kid); font-size: 0.9rem; color: #cbd5e1; }
+      .itl-linkgen input, .itl-linkgen select {
+        font-family: var(--sans); font-size: 0.95rem; padding: 10px 12px; border-radius: 12px; color: #e6edf3;
+        background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.14); outline: none;
+      }
+      .itl-linkgen input:focus, .itl-linkgen select:focus { border-color: var(--itl-yellow); }
+      .itl-linkgen select option { background: #0d121c; }
+      .itl-linkgen-out { display: flex; gap: 10px; }
+      .itl-linkgen-out input { flex: 1; font-family: var(--mono); font-size: 0.8rem; color: var(--itl-mint); }
+
+      .itl-crcn-chip { display: inline-block; margin-left: 6px; font-family: var(--mono); font-size: 0.64rem; font-weight: 600; padding: 2px 7px; border-radius: 6px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); vertical-align: 1px; }
+
+      /* ---------- Codeurs ---------- */
+      .itl-ladder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: end; }
+      .itl-rung { position: relative; padding: 18px; border-radius: 20px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 18%, transparent), rgba(255, 255, 255, 0.02)); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); }
+      .itl-rung:nth-child(1) { min-height: 150px; } .itl-rung:nth-child(2) { min-height: 185px; } .itl-rung:nth-child(3) { min-height: 220px; }
+      .itl-rung .n { display: inline-flex; width: 38px; height: 38px; border-radius: 12px; align-items: center; justify-content: center; font-family: var(--itl-kid); font-weight: 700; font-size: 1.2rem; color: #0a0f18; background: var(--c); margin-bottom: 10px; }
+      .itl-rung b { display: block; font-family: var(--itl-kid); font-weight: 600; color: #fff; font-size: 1.08rem; margin-bottom: 4px; }
+      .itl-rung span:not(.n) { display: block; color: #a9b4c3; font-size: 0.88rem; line-height: 1.55; }
+
+      .itl-feature { display: grid; grid-template-columns: 1fr 1.4fr; gap: 22px; padding: 22px; border-radius: 22px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, transparent), rgba(255, 255, 255, 0.02)); border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
+      .itl-units { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .itl-unit-col { display: flex; flex-direction: column; gap: 8px; }
+      .itl-unit-col .itl-badge { align-self: flex-start; }
+      .itl-unit { padding: 10px 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.07); }
+      .itl-unit b { display: block; font-family: var(--itl-kid); font-weight: 600; color: #fff; font-size: 0.92rem; }
+      .itl-unit span { display: block; color: #9fabba; font-size: 0.8rem; line-height: 1.45; }
+
+      .itl-web { display: grid; grid-template-columns: 1fr 1.1fr; gap: 18px; align-items: start; }
+      .itl-web-steps { display: flex; flex-direction: column; gap: 10px; }
+      .itl-wstep { display: flex; gap: 14px; padding: 14px 16px; border-radius: 16px; background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.08); }
+      .itl-wstep .n { flex-shrink: 0; width: 34px; height: 34px; border-radius: 11px; display: flex; align-items: center; justify-content: center; font-family: var(--itl-kid); font-weight: 700; color: #0a0f18; background: var(--c); }
+      .itl-wstep b { display: block; font-family: var(--itl-kid); font-weight: 600; color: #fff; margin-bottom: 2px; }
+      .itl-wstep span { color: #a9b4c3; font-size: 0.88rem; line-height: 1.6; }
+      .itl-codebox { border-radius: 16px; overflow: hidden; background: #0a0e15; border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 40px rgba(167, 139, 250, 0.12); }
+      .itl-codebar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid rgba(255, 255, 255, 0.07); font-family: var(--mono); font-size: 0.72rem; color: #6b7685; }
+      .itl-codebar .tdot { width: 11px; height: 11px; border-radius: 50%; }
+      .itl-codebar span:last-child { margin-left: 8px; }
+      .itl-codebox pre { margin: 0; padding: 18px; overflow-x: auto; font-family: var(--mono); font-size: 0.8rem; line-height: 1.7; color: #e6edf3; }
+      .itl-codebox pre code { background: none; padding: 0; font-size: inherit; }
+      .itl-codebox .t { color: #f472b6; } .itl-codebox .a { color: #fbbf24; } .itl-codebox .s { color: #6ee7c5; }
+
+      @media (max-width: 960px) {
+        .itl-grades, .itl-ladder { grid-template-columns: 1fr; }
+        .itl-rung { min-height: 0 !important; }
+        .itl-path { grid-template-columns: 1fr 1fr; padding-top: 0; }
+        .itl-path::before, .itl-path-dot { display: none; }
+        .itl-feature, .itl-web { grid-template-columns: 1fr; }
+        .itl-units { grid-template-columns: 1fr; }
+        .itl-launch { grid-template-columns: 1fr; }
+        .itl-launch-art { display: none; }
+        .itl-linkgen-fields { grid-template-columns: 1fr; }
+        .itl-mascot.big { width: 150px; height: 150px; }
+      }
+      @media (max-width: 640px) {
+        .itl-view:not([data-view="hub"]) .itl-hero { padding-top: 70px; }
+        .itl-hero-hub { padding-top: 70px; }
+        .itl-mascot.big { position: absolute; top: 14px; left: 16px; width: 58px; height: 58px; }
+        .itl-back { top: 14px; left: auto; right: 112px; padding: 0 12px; }
+        .itl-back span { display: none; }
+        .itl-path { grid-template-columns: 1fr; }
+        .itl-stats div { min-width: calc(50% - 5px); }
+        .itl-linkgen-out { flex-direction: column; }
+      }
+
       /* Impression de la séquence (bouton « Imprimer ») */
       @media print {
         html.itl-printing body > *:not(.itl-overlay), html.itl-printing body::before { display: none !important; }
@@ -771,6 +964,12 @@
         html.itl-printing .itl-card, html.itl-printing .itl-seance, html.itl-printing .itl-res, html.itl-printing .itl-box,
         html.itl-printing .itl-rule, html.itl-printing .itl-step, html.itl-printing .itl-table-wrap { background: #fff !important; border: 1px solid #ccc !important; break-inside: avoid; }
         html.itl-printing .itl-panel { display: block !important; }
+        html.itl-printing .itl-view:not(.is-active) { display: none !important; }
+        html.itl-printing .itl-view.is-active { display: block !important; overflow: visible !important; }
+        html.itl-printing .itl-back, html.itl-printing .itl-cta, html.itl-printing .itl-eval-missing,
+        html.itl-printing .itl-linkgen, html.itl-printing .itl-launch-art { display: none !important; }
+        html.itl-printing .itl-domain, html.itl-printing .itl-grade, html.itl-printing .itl-path-step, html.itl-printing .itl-rung,
+        html.itl-printing .itl-feature, html.itl-printing .itl-launch, html.itl-printing .itl-codebox { background: #fff !important; border: 1px solid #ccc !important; break-inside: avoid; }
         html.itl-printing .itl-sbody { padding-left: 20px; }
         html.itl-printing .itl-res small::after { content: ""; }
       }
@@ -2536,19 +2735,157 @@
     </script>
 
     <!-- =====================================================================
-         POPUP « IT LESSONS » — séquence CE2 « Mon permis ordinateur »
-         S'ouvre uniquement quand l'adresse se termine par #it-lessons
+         POPUP « IT LESSONS » — accueil, CE2, CM1 et coin des codeurs
+         S'ouvre uniquement sur #it-lessons (et #it-lessons/ce2, /cm1, /code)
          ===================================================================== -->
-    <div class="itl-overlay" id="itlOverlay" role="dialog" aria-modal="true" aria-labelledby="itlTitle" aria-hidden="true">
+    <div class="itl-overlay" id="itlOverlay" role="dialog" aria-modal="true" aria-labelledby="itlHubTitle" aria-hidden="true" data-view="hub">
       <div class="itl-aurora" aria-hidden="true"></div>
       <div class="itl-shell">
         <div class="itl-modal">
+          <svg class="itl-defs" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="itlBodyG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7c5"/><stop offset="1" stop-color="#41ba96"/></linearGradient>
+              <linearGradient id="itlScreenG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132033"/><stop offset="1" stop-color="#0a1220"/></linearGradient>
+            </defs>
+          </svg>
+          <a class="itl-back" href="#it-lessons"><i class="fas fa-arrow-left"></i> <span>Tous les parcours</span></a>
           <div class="itl-actions">
-            <button class="itl-iconbtn itl-print" type="button" aria-label="Imprimer la séquence" title="Imprimer la séquence"><i class="fas fa-print"></i></button>
+            <button class="itl-iconbtn itl-print" type="button" aria-label="Imprimer" title="Imprimer cette page"><i class="fas fa-print"></i></button>
             <button class="itl-iconbtn itl-close" type="button" aria-label="Fermer" title="Fermer (Échap)"><i class="fas fa-xmark"></i></button>
           </div>
 
-          <!-- HERO -->
+          <!-- ===================== VUE ACCUEIL ===================== -->
+          <div class="itl-view itl-scroll" data-view="hub">
+            <div class="itl-hero itl-hero-hub">
+              <div class="itl-pixels" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <div>
+                <div class="itl-kicker"><b>Ateliers numériques</b> École élémentaire · Windows · CRCN</div>
+                <h2 class="itl-title itl-title-xl" id="itlHubTitle">Apprendre l’ordinateur, pas à pas.</h2>
+                <p class="itl-sub">
+                  Des séquences clés en main du CE2 au CM1, une évaluation diagnostique en ligne et un coin des codeurs.
+                  Tout est aligné sur le Cadre de référence des compétences numériques de l’Éducation nationale.
+                </p>
+                <div class="itl-stats">
+                  <div><b>2</b><span>niveaux</span></div>
+                  <div><b>19</b><span>séances</span></div>
+                  <div><b>16/16</b><span>compétences CRCN</span></div>
+                  <div><b>1</b><span>évaluation en ligne</span></div>
+                </div>
+              </div>
+              <div class="itl-mascot big" aria-hidden="true">
+                <span class="itl-bubble">Salut, moi c’est Pixel !</span>
+                <svg viewBox="0 0 160 160">
+                  <line x1="80" y1="22" x2="80" y2="6" stroke="#6ee7c5" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="80" cy="6" r="7" fill="#fbbf24"/>
+                  <rect x="22" y="22" width="116" height="92" rx="26" fill="url(#itlBodyG)"/>
+                  <rect x="34" y="34" width="92" height="66" rx="18" fill="url(#itlScreenG)"/>
+                  <rect class="itl-eye" x="54" y="52" width="14" height="20" rx="7" fill="#6ee7c5"/>
+                  <rect class="itl-eye" x="92" y="52" width="14" height="20" rx="7" fill="#6ee7c5"/>
+                  <path d="M64 82 Q80 94 96 82" stroke="#fbbf24" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <circle cx="46" cy="82" r="5" fill="#f472b6" opacity=".7"/>
+                  <circle cx="114" cy="82" r="5" fill="#f472b6" opacity=".7"/>
+                  <rect x="66" y="114" width="28" height="12" rx="4" fill="#41ba96"/>
+                  <rect x="40" y="124" width="80" height="22" rx="11" fill="#a78bfa"/>
+                  <circle cx="62" cy="135" r="4" fill="#fff" opacity=".85"/><circle cx="80" cy="135" r="4" fill="#fff" opacity=".85"/><circle cx="98" cy="135" r="4" fill="#fff" opacity=".85"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="itl-body itl-body-flow">
+              <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-yellow)"><i class="fas fa-graduation-cap"></i></span> Choisissez un niveau</h3>
+              <div class="itl-grades">
+                <a class="itl-grade" href="#it-lessons/ce2" style="--g1:#fbbf24; --g2:#f472b6">
+                  <span class="itl-grade-tag">Cycle 2</span>
+                  <span class="itl-grade-big">CE2</span>
+                  <span class="itl-grade-name">Mon permis ordinateur</span>
+                  <span class="itl-grade-desc">8 séances pour découvrir Windows : souris, clavier, fichiers, Internet et premiers réflexes de sécurité.</span>
+                  <span class="itl-grade-meta"><i class="fas fa-layer-group"></i> 8 séances · <i class="fas fa-award"></i> Permis</span>
+                  <span class="itl-grade-go">Ouvrir le programme <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a class="itl-grade" href="#it-lessons/cm1" style="--g1:#6ee7c5; --g2:#60a5fa">
+                  <span class="itl-grade-tag">Cycle 3</span>
+                  <span class="itl-grade-big">CM1</span>
+                  <span class="itl-grade-name">Pilote du numérique</span>
+                  <span class="itl-grade-desc">Diagnostic en ligne, clavier à dix doigts, traitement de texte, tableur, recherche, Scratch et citoyenneté numérique.</span>
+                  <span class="itl-grade-meta"><i class="fas fa-layer-group"></i> 11 séances · <i class="fas fa-chart-line"></i> Diagnostic</span>
+                  <span class="itl-grade-go">Ouvrir le programme <i class="fas fa-arrow-right"></i></span>
+                </a>
+                <a class="itl-grade" href="#it-lessons/code" style="--g1:#a78bfa; --g2:#22d3ee">
+                  <span class="itl-grade-tag">Option</span>
+                  <span class="itl-grade-big"><i class="fas fa-code"></i></span>
+                  <span class="itl-grade-name">Le coin des codeurs</span>
+                  <span class="itl-grade-desc">Pour les élèves qui veulent aller plus loin : Scratch, Experience CS, concours Castor et premier site web.</span>
+                  <span class="itl-grade-meta"><i class="fas fa-rocket"></i> CE2 → CM2 · Gratuit</span>
+                  <span class="itl-grade-go">Explorer <i class="fas fa-arrow-right"></i></span>
+                </a>
+              </div>
+
+              <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-mint)"><i class="fas fa-gift"></i></span> Ce que nous proposons</h3>
+              <div class="itl-grid">
+                <div class="itl-card" style="--c: var(--itl-mint)"><div class="ic"><i class="fas fa-person-chalkboard"></i></div><h4>Séquences clés en main</h4><p>Déroulés minutés, vocabulaire, différenciation et astuces pour chaque séance. Imprimables en un clic.</p></div>
+                <div class="itl-card" style="--c: var(--itl-blue)"><div class="ic"><i class="fas fa-gauge-high"></i></div><h4>Évaluation diagnostique</h4><p>Un parcours ludique de 20 minutes en CM1 : souris, clavier, fichiers, recherche, sécurité, programmation.</p></div>
+                <div class="itl-card" style="--c: var(--itl-yellow)"><div class="ic"><i class="fas fa-table"></i></div><h4>Résultats pour l’enseignant</h4><p>Scores par compétence CRCN, groupes de besoin et progrès entre le début et la fin de la séquence, dans une feuille Google.</p></div>
+                <div class="itl-card" style="--c: var(--itl-pink)"><div class="ic"><i class="fas fa-shield-heart"></i></div><h4>Ressources vérifiées</h4><p>Encyclopédies pour enfants, outils gratuits, sites institutionnels et prévention : tous les liens sont contrôlés.</p></div>
+              </div>
+
+              <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-violet)"><i class="fas fa-compass"></i></span> Aligné sur le CRCN</h3>
+              <p class="itl-p" style="margin-bottom:16px">
+                Le <a class="itl-a" href="https://eduscol.education.gouv.fr/5520/evaluer-developper-et-certifier-les-competences-numeriques" target="_blank" rel="noopener noreferrer">Cadre de référence des compétences numériques<i class="fas fa-arrow-up-right-from-square"></i></a>
+                organise les compétences en <strong>5 domaines et 16 compétences</strong>, travaillées de l’école au lycée.
+                Voici où chacune est abordée dans nos parcours.
+              </p>
+              <div class="itl-legend-badges">
+                <span class="itl-badge b-ce2">CE2</span> <span class="itl-badge b-cm1">CM1</span> <span class="itl-badge b-code">Codeurs</span>
+              </div>
+              <div class="itl-crcn">
+                <div class="itl-domain" style="--c: var(--itl-blue)">
+                  <div class="itl-domain-head"><span class="ic"><i class="fas fa-database"></i></span><div><small>Domaine 1</small><b>Informations et données</b></div></div>
+                  <ul><li><span class="code">1.1</span><span class="lab">Mener une recherche et une veille d’information</span><span class="bdg"><span class="itl-badge b-ce2">CE2</span><span class="itl-badge b-cm1">CM1</span></span></li><li><span class="code">1.2</span><span class="lab">Gérer des données</span><span class="bdg"><span class="itl-badge b-ce2">CE2</span><span class="itl-badge b-cm1">CM1</span></span></li><li><span class="code">1.3</span><span class="lab">Traiter des données</span><span class="bdg"><span class="itl-badge b-cm1">CM1</span></span></li></ul>
+                </div>
+<div class="itl-domain" style="--c: var(--itl-pink)">
+                  <div class="itl-domain-head"><span class="ic"><i class="fas fa-comments"></i></span><div><small>Domaine 2</small><b>Communication et collaboration</b></div></div>
+                  <ul><li><span class="code">2.1</span><span class="lab">Interagir</span><span class="bdg"><span class="itl-badge b-cm1">CM1</span></span></li><li><span class="code">2.2</span><span class="lab">Partager et publier</span><span class="bdg"><span class="itl-badge b-code">Codeurs</span></span></li><li><span class="code">2.3</span><span class="lab">Collaborer</span><span class="bdg"><span class="itl-badge b-cm1">CM1</span></span></li><li><span class="code">2.4</span><span class="lab">S’insérer dans le monde numérique</span><span class="bdg"><span class="itl-badge b-ce2">CE2</span><span class="itl-badge b-cm1">CM1</span></span></li></ul>
+                </div>
+<div class="itl-domain" style="--c: var(--itl-yellow)">
+                  <div class="itl-domain-head"><span class="ic"><i class="fas fa-pen-nib"></i></span><div><small>Domaine 3</small><b>Création de contenus</b></div></div>
+                  <ul><li><span class="code">3.1</span><span class="lab">Développer des documents textuels</span><span class="bdg"><span class="itl-badge b-ce2">CE2</span><span class="itl-badge b-cm1">CM1</span></span></li><li><span class="code">3.2</span><span class="lab">Développer des documents multimédia</span><span class="bdg"><span class="itl-badge b-cm1">CM1</span><span class="itl-badge b-code">Codeurs</span></span></li><li><span class="code">3.3</span><span class="lab">Adapter les documents à leur finalité</span><span class="bdg"><span class="itl-badge b-cm1">CM1</span></span></li><li><span class="code">3.4</span><span class="lab">Programmer</span><span class="bdg"><span class="itl-badge b-cm1">CM1</span><span class="itl-badge b-code">Codeurs</span></span></li></ul>
+                </div>
+<div class="itl-domain" style="--c: #f43f5e">
+                  <div class="itl-domain-head"><span class="ic"><i class="fas fa-shield-halved"></i></span><div><small>Domaine 4</small><b>Protection et sécurité</b></div></div>
+                  <ul><li><span class="code">4.1</span><span class="lab">Sécuriser l’environnement numérique</span><span class="bdg"><span class="itl-badge b-ce2">CE2</span><span class="itl-badge b-cm1">CM1</span></span></li><li><span class="code">4.2</span><span class="lab">Protéger les données personnelles et la vie privée</span><span class="bdg"><span class="itl-badge b-ce2">CE2</span><span class="itl-badge b-cm1">CM1</span><span class="itl-badge b-code">Codeurs</span></span></li><li><span class="code">4.3</span><span class="lab">Protéger la santé, le bien-être et l’environnement</span><span class="bdg"><span class="itl-badge b-ce2">CE2</span><span class="itl-badge b-cm1">CM1</span></span></li></ul>
+                </div>
+<div class="itl-domain" style="--c: var(--itl-mint)">
+                  <div class="itl-domain-head"><span class="ic"><i class="fas fa-desktop"></i></span><div><small>Domaine 5</small><b>Environnement numérique</b></div></div>
+                  <ul><li><span class="code">5.1</span><span class="lab">Résoudre des problèmes techniques</span><span class="bdg"><span class="itl-badge b-cm1">CM1</span></span></li><li><span class="code">5.2</span><span class="lab">Évoluer dans un environnement numérique</span><span class="bdg"><span class="itl-badge b-ce2">CE2</span><span class="itl-badge b-cm1">CM1</span></span></li></ul>
+                </div>
+              </div>
+
+              <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-blue)"><i class="fas fa-timeline"></i></span> Dans le parcours officiel de l’élève</h3>
+              <div class="itl-path">
+                <div class="itl-path-step is-ours" style="--c: var(--itl-yellow)"><span class="itl-path-dot"></span><b>Cycle 2 · CE2</b><span>Premiers usages encadrés de l’ordinateur.</span><em>Notre séquence CE2</em></div>
+                <div class="itl-path-step is-ours" style="--c: var(--itl-mint)"><span class="itl-path-dot"></span><b>Cycle 3 · CM1</b><span>Consolidation et initiation à la pensée informatique.</span><em>Notre séquence CM1</em></div>
+                <div class="itl-path-step" style="--c: var(--itl-blue)"><span class="itl-path-dot"></span><b>CM1 – CM2</b><span>Missions Pix Junior.</span></div>
+                <div class="itl-path-step" style="--c: var(--itl-violet)"><span class="itl-path-dot"></span><b>Fin de CM2 et de 6e</b><span>Niveaux CRCN inscrits au livret scolaire.</span></div>
+                <div class="itl-path-step" style="--c: var(--itl-pink)"><span class="itl-path-dot"></span><b>3e</b><span>Certification Pix.</span></div>
+              </div>
+
+              <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-orange)"><i class="fas fa-route"></i></span> Comment ça marche</h3>
+              <div class="itl-steps">
+                <div class="itl-step" style="--c: var(--itl-yellow)"><b>Je choisis le niveau</b><span>CE2 ou CM1, avec le coin des codeurs en option.</span></div>
+                <div class="itl-step" style="--c: var(--itl-blue)"><b>J’évalue (CM1)</b><span>Les élèves passent le diagnostic en ligne, les résultats arrivent dans la feuille.</span></div>
+                <div class="itl-step" style="--c: var(--itl-pink)"><b>J’enseigne</b><span>Les séances, avec des groupes de besoin A, B, C.</span></div>
+                <div class="itl-step" style="--c: var(--itl-violet)"><b>Je mesure</b><span>Évaluation finale, progrès par compétence et remise du permis.</span></div>
+              </div>
+
+              <div class="itl-foot">
+                <span>Ateliers numériques · greenleyf.com</span>
+                <span>Contenus et liens vérifiés en décembre 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="itl-view" data-view="ce2">
+          <!-- ===================== VUE CE2 ===================== -->
           <div class="itl-hero">
             <div class="itl-pixels" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
             <div>
@@ -2568,10 +2905,6 @@
             <div class="itl-mascot" aria-hidden="true">
               <span class="itl-bubble">Salut, moi c’est Pixel !</span>
               <svg viewBox="0 0 160 160">
-                <defs>
-                  <linearGradient id="itlBodyG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6ee7c5"/><stop offset="1" stop-color="#41ba96"/></linearGradient>
-                  <linearGradient id="itlScreenG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132033"/><stop offset="1" stop-color="#0a1220"/></linearGradient>
-                </defs>
                 <line x1="80" y1="22" x2="80" y2="6" stroke="#6ee7c5" stroke-width="4" stroke-linecap="round"/>
                 <circle cx="80" cy="6" r="7" fill="#fbbf24"/>
                 <rect x="22" y="22" width="116" height="92" rx="26" fill="url(#itlBodyG)"/>
@@ -2932,23 +3265,636 @@
               </div>
             </section>
           </div>
+          </div>
+          <!-- ===================== VUE CM1 ===================== -->
+          <div class="itl-view" data-view="cm1">
+            <div class="itl-hero">
+              <div class="itl-pixels" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <div>
+                <div class="itl-kicker"><b>Séquence pédagogique</b> CM1 · Cycle 3 · Windows</div>
+                <h2 class="itl-title" id="itlCm1Title">Pilote du numérique</h2>
+                <p class="itl-sub">
+                  Un diagnostic en ligne, puis dix séances pour passer de « je clique » à « je produis, je cherche, je programme et je me protège ».
+                </p>
+                <div class="itl-chips">
+                  <span class="itl-chip" style="--c: var(--itl-yellow)"><i class="fas fa-gauge-high"></i> Diagnostic en ligne</span>
+                  <span class="itl-chip" style="--c: var(--itl-blue)"><i class="fas fa-layer-group"></i> 11 séances de 45 min</span>
+                  <span class="itl-chip" style="--c: var(--itl-pink)"><i class="fas fa-keyboard"></i> Rituel clavier</span>
+                  <a class="itl-chip" style="--c: var(--itl-violet)" href="https://eduscol.education.gouv.fr/5520/evaluer-developper-et-certifier-les-competences-numeriques" target="_blank" rel="noopener noreferrer"><i class="fas fa-compass"></i> Aligné sur le CRCN</a>
+                </div>
+              </div>
+              <div class="itl-mascot " aria-hidden="true">
+                <span class="itl-bubble">Salut, moi c’est Pixel !</span>
+                <svg viewBox="0 0 160 160">
+                  <line x1="80" y1="22" x2="80" y2="6" stroke="#6ee7c5" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="80" cy="6" r="7" fill="#fbbf24"/>
+                  <rect x="22" y="22" width="116" height="92" rx="26" fill="url(#itlBodyG)"/>
+                  <rect x="34" y="34" width="92" height="66" rx="18" fill="url(#itlScreenG)"/>
+                  <rect class="itl-eye" x="54" y="52" width="14" height="20" rx="7" fill="#6ee7c5"/>
+                  <rect class="itl-eye" x="92" y="52" width="14" height="20" rx="7" fill="#6ee7c5"/>
+                  <path d="M64 82 Q80 94 96 82" stroke="#fbbf24" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <circle cx="46" cy="82" r="5" fill="#f472b6" opacity=".7"/>
+                  <circle cx="114" cy="82" r="5" fill="#f472b6" opacity=".7"/>
+                  <rect x="66" y="114" width="28" height="12" rx="4" fill="#41ba96"/>
+                  <rect x="40" y="124" width="80" height="22" rx="11" fill="#a78bfa"/>
+                  <circle cx="62" cy="135" r="4" fill="#fff" opacity=".85"/><circle cx="80" cy="135" r="4" fill="#fff" opacity=".85"/><circle cx="98" cy="135" r="4" fill="#fff" opacity=".85"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="itl-tabs" role="tablist" aria-label="Parties de la séquence CM1">
+              <button class="itl-tab" role="tab" aria-selected="true" aria-controls="itlQ1" id="itlC1"><i class="fas fa-map"></i> Vue d’ensemble</button>
+              <button class="itl-tab" role="tab" aria-selected="false" aria-controls="itlQ2" id="itlC2" tabindex="-1"><i class="fas fa-gauge-high"></i> Diagnostic</button>
+              <button class="itl-tab" role="tab" aria-selected="false" aria-controls="itlQ3" id="itlC3" tabindex="-1"><i class="fas fa-person-chalkboard"></i> Les séances</button>
+              <button class="itl-tab" role="tab" aria-selected="false" aria-controls="itlQ4" id="itlC4" tabindex="-1"><i class="fas fa-clipboard-check"></i> Évaluation</button>
+              <button class="itl-tab" role="tab" aria-selected="false" aria-controls="itlQ5" id="itlC5" tabindex="-1"><i class="fas fa-book-open"></i> Ressources</button>
+            </div>
+
+            <div class="itl-body">
+              <!-- 1. Vue d'ensemble -->
+              <section class="itl-panel is-active" id="itlQ1" role="tabpanel" aria-labelledby="itlC1">
+                <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-mint)"><i class="fas fa-bullseye"></i></span> Intentions pédagogiques</h3>
+                <p class="itl-p">
+                  Le CM1 ouvre le <strong>cycle 3, cycle de consolidation</strong>. Les élèves passent de la manipulation à la <strong>production</strong> :
+                  écrire et mettre en forme, organiser ses fichiers, traiter des données, programmer, communiquer et se protéger.
+                  Tout commence par un <strong>diagnostic</strong>, car en début d’année les écarts sont grands. Les résultats servent à former des
+                  groupes de besoin (A, B, C). Une <strong>évaluation finale</strong> identique permet ensuite de mesurer les progrès.
+                </p>
+
+                <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-yellow)"><i class="fas fa-keyboard"></i></span> Le rituel clavier</h3>
+                <div class="itl-card" style="--c: var(--itl-yellow)">
+                  <div class="ic"><i class="fas fa-stopwatch"></i></div>
+                  <h4>10 minutes au début de chaque séance</h4>
+                  <p>Position des mains sur la rangée de repos (<kbd class="itl-k">Q</kbd><kbd class="itl-k">S</kbd><kbd class="itl-k">D</kbd><kbd class="itl-k">F</kbd> · <kbd class="itl-k">J</kbd><kbd class="itl-k">K</kbd><kbd class="itl-k">L</kbd><kbd class="itl-k">M</kbd>, repères sur F et J),
+                    puis une leçon de <a class="itl-a" href="https://www.dactylocours.com" target="_blank" rel="noopener noreferrer">Dactylocours<i class="fas fa-arrow-up-right-from-square"></i></a>
+                    ou d’<a class="itl-a" href="https://agilefingers.com/fr" target="_blank" rel="noopener noreferrer">AgileFingers<i class="fas fa-arrow-up-right-from-square"></i></a>.
+                    On vise la précision avant la vitesse. La vitesse mesurée au diagnostic sert de point de départ à chaque élève.</p>
+                </div>
+
+                <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-blue)"><i class="fas fa-flag-checkered"></i></span> Objectifs de fin de séquence</h3>
+                <div class="itl-grid">
+                  <div class="itl-card" style="--c: var(--itl-yellow)"><div class="ic"><i class="fas fa-keyboard"></i></div><h4>Écrire efficacement</h4><p>Taper à dix doigts avec précision, mettre en forme un texte et utiliser le correcteur.</p></div>
+                  <div class="itl-card" style="--c: var(--itl-mint)"><div class="ic"><i class="fas fa-folder-tree"></i></div><h4>Organiser</h4><p>Créer des dossiers, copier, renommer et retrouver ses fichiers sur le poste et dans l’ENT.</p></div>
+                  <div class="itl-card" style="--c: var(--itl-blue)"><div class="ic"><i class="fas fa-table-cells"></i></div><h4>Traiter des données</h4><p>Saisir un petit tableau dans un tableur, calculer une somme et lire un graphique.</p></div>
+                  <div class="itl-card" style="--c: var(--itl-violet)"><div class="ic"><i class="fas fa-puzzle-piece"></i></div><h4>Programmer</h4><p>Écrire un programme Scratch avec séquence, boucle et événement, puis le corriger.</p></div>
+                  <div class="itl-card" style="--c: var(--itl-pink)"><div class="ic"><i class="fas fa-magnifying-glass"></i></div><h4>S’informer</h4><p>Formuler une requête, choisir une source fiable et croiser les informations.</p></div>
+                  <div class="itl-card" style="--c: #f43f5e"><div class="ic"><i class="fas fa-user-shield"></i></div><h4>Se protéger</h4><p>Créer un mot de passe solide, protéger ses données et respecter le droit à l’image.</p></div>
+                </div>
+
+                <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-pink)"><i class="fas fa-scroll"></i></span> Références officielles</h3>
+                <div class="itl-grid">
+                  <div class="itl-card" style="--c: var(--itl-mint)"><div class="ic"><i class="fas fa-compass"></i></div><h4>CRCN</h4>
+                    <p>Les 5 domaines du <a class="itl-a" href="https://eduscol.education.gouv.fr/5520/evaluer-developper-et-certifier-les-competences-numeriques" target="_blank" rel="noopener noreferrer">Cadre de référence des compétences numériques<i class="fas fa-arrow-up-right-from-square"></i></a>.
+                    Au cycle 3, les niveaux atteints sont inscrits au livret en fin de CM2 et de 6e : le CM1 prépare ce bilan.</p></div>
+                  <div class="itl-card" style="--c: var(--itl-blue)"><div class="ic"><i class="fas fa-square-root-variable"></i></div><h4>Mathématiques cycle 3</h4>
+                    <p>Le <a class="itl-a" href="https://eduscol.education.gouv.fr/sites/default/files/document/2026livretaccompagnementmathematiquescm1-129268.pdf" target="_blank" rel="noopener noreferrer">programme 2025 et son livret CM1<i class="fas fa-arrow-up-right-from-square"></i></a>
+                    intègrent l’<strong>initiation à la pensée informatique</strong> (séance 8) et l’organisation de données (séance 6).</p></div>
+                  <div class="itl-card" style="--c: var(--itl-violet)"><div class="ic"><i class="fas fa-rocket"></i></div><h4>Pix Junior</h4>
+                    <p>Les missions <a class="itl-a" href="https://junior.pix.fr" target="_blank" rel="noopener noreferrer">Pix Junior<i class="fas fa-arrow-up-right-from-square"></i></a>, conçues pour les CM1-CM2, prolongent la séquence (séance 9).</p></div>
+                </div>
+              </section>
+
+              <!-- 2. Diagnostic -->
+              <section class="itl-panel" id="itlQ2" role="tabpanel" aria-labelledby="itlC2">
+                <div class="itl-launch">
+                  <div class="itl-launch-text">
+                    <div class="itl-kicker" style="margin-bottom:8px"><b>Séance 0</b> 20 minutes · en autonomie</div>
+                    <h3 class="itl-launch-title">L’évaluation diagnostique</h3>
+                    <p class="itl-p">Un parcours ludique en 13 étapes, guidé par Pixel, avec des consignes lues à voix haute.
+                      Chaque réponse est rattachée à une compétence du CRCN. Les résultats arrivent dans la feuille Google de l’enseignant(e). En fin de séquence, l’<strong>évaluation finale</strong> reprend les mêmes compétences avec des épreuves nouvelles, plus 3 défis experts.</p>
+                    <div class="itl-launch-actions">
+                      <a class="itl-cta itl-eval-link" data-phase="diagnostic" href="#" target="_blank" rel="noopener noreferrer"><i class="fas fa-play"></i> Lancer l’évaluation</a>
+                      <span class="itl-eval-missing">Le lien de l’évaluation sera bientôt disponible.</span>
+                    </div>
+                  </div>
+                  <div class="itl-launch-art" aria-hidden="true"><span>⌨️</span><span>🖱️</span><span>📁</span><span>🤖</span></div>
+                </div>
+
+                <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-blue)"><i class="fas fa-list-check"></i></span> Ce qui est évalué</h3>
+                <div class="itl-table-wrap">
+                  <table class="itl-table">
+                    <thead><tr><th>CRCN</th><th>Compétence</th><th>Ce que fait l’élève</th></tr></thead>
+                    <tbody>
+                      <tr><td>5.2</td><td>Évoluer dans un environnement numérique</td><td>Attraper 5 étoiles (clic), ouvrir 3 cadeaux (double-clic), clic droit puis « Renommer », boutons Réduire / Agrandir / Fermer.</td></tr>
+                      <tr><td>1.2</td><td>Gérer des données</td><td>Ranger 3 fichiers par glisser-déposer, retrouver un fichier enregistré, choisir un nom clair.</td></tr>
+                      <tr><td>3.1</td><td>Développer des documents textuels</td><td>Majuscule, accents, cédille, chiffres, puis 1 minute de frappe (vitesse et précision).</td></tr>
+                      <tr><td>1.1</td><td>Mener une recherche</td><td>Mots-clés, source fiable, croiser deux sources.</td></tr>
+                      <tr><td>2.1</td><td>Interagir</td><td>Message poli à l’enseignant(e), pièce jointe.</td></tr>
+                      <tr><td>3.4</td><td>Programmer</td><td>Guider un robot, comprendre une boucle, trouver un bug.</td></tr>
+                      <tr><td>4.1 · 4.2 · 4.3</td><td>Protection et sécurité</td><td>Mot de passe, inconnu en ligne, droit à l’image, pauses écran.</td></tr>
+                      <tr><td>5.1</td><td>Résoudre des problèmes techniques</td><td>Page figée, pas de son.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-yellow)"><i class="fas fa-link"></i></span> Préparer le lien de votre classe</h3>
+                <div class="itl-linkgen">
+                  <div class="itl-linkgen-fields">
+                    <label>Classe<input id="itlGenClasse" maxlength="30" placeholder="ex. CM1-A"></label>
+                    <label>École (facultatif)<input id="itlGenEcole" maxlength="60" placeholder="ex. École Jean Moulin"></label>
+                    <label>Moment<select id="itlGenPhase"><option value="diagnostic">Diagnostic initial (séance 0)</option><option value="final">Évaluation finale (séance 10)</option></select></label>
+                  </div>
+                  <div class="itl-linkgen-out">
+                    <input id="itlGenOut" readonly aria-label="Lien à donner aux élèves">
+                    <button class="itl-cta itl-cta-sm" type="button" id="itlGenCopy"><i class="fas fa-copy"></i> Copier</button>
+                  </div>
+                  <p class="itl-p" style="font-size:.86rem;margin-top:10px">Avec ce lien, la classe est déjà remplie : les élèves n’ont qu’à écrire leur prénom et l’initiale de leur nom.</p>
+                </div>
+
+                <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-mint)"><i class="fas fa-table"></i></span> Ce que reçoit l’enseignant(e)</h3>
+                <div class="itl-grid">
+                  <div class="itl-card" style="--c: var(--itl-mint)"><div class="ic"><i class="fas fa-user"></i></div><h4>Une ligne par élève</h4><p>Score par compétence CRCN, positionnement par domaine (« Niveau 1 acquis / en cours / avant le niveau 1 »), vitesse et précision de frappe.</p></div>
+                  <div class="itl-card" style="--c: var(--itl-yellow)"><div class="ic"><i class="fas fa-users-rectangle"></i></div><h4>Groupes de besoin</h4><p>A (accompagnement renforcé), B (consolidation), C (autonome, peut être tuteur), avec les compétences à travailler.</p></div>
+                  <div class="itl-card" style="--c: var(--itl-violet)"><div class="ic"><i class="fas fa-chart-column"></i></div><h4>Synthèse de classe</h4><p>Moyennes par compétence, filtre par classe, et progrès entre le diagnostic et l’évaluation finale.</p></div>
+                  <div class="itl-card" style="--c: var(--itl-pink)"><div class="ic"><i class="fas fa-lock"></i></div><h4>Données minimales</h4><p>Seuls le prénom, l’initiale du nom et la classe sont collectés. La feuille est partagée uniquement avec l’enseignant(e).</p></div>
+                </div>
+              </section>
+
+              <!-- 3. Séances -->
+              <section class="itl-panel" id="itlQ3" role="tabpanel" aria-labelledby="itlC3">
+                <div class="itl-seances">
+                  <details class="itl-seance" style="--c: var(--itl-yellow)" open>
+                    <summary>
+                      <div class="itl-num"><small>Séance</small><span>0</span></div>
+                      <div><div class="itl-stitle">Le diagnostic</div><div class="itl-sgoal">Situer chaque élève avant de commencer. <span class="itl-crcn-chip">CRCN Toutes</span></div></div>
+                      <div class="itl-meta"><span class="itl-time">30 min</span><span class="itl-chev"><i class="fas fa-chevron-down"></i></span></div>
+                    </summary>
+                    <div class="itl-sbody">
+                      <div><ol class="itl-timeline">
+<li><b>Présentation</b><em>5 min</em><br>Expliquer que ce n’est pas une note : « on regarde ce que tu sais déjà faire pour mieux t’aider ».</li>
+<li><b>Évaluation en ligne</b><em>20 min</em><br>Chaque élève passe le parcours en autonomie, avec un casque pour les consignes lues à voix haute.</li>
+<li><b>Après la séance</b><em>5 min</em><br>Ouvrir la feuille Google : constituer les groupes A, B, C et repérer les tuteurs.</li>
+                      </ol><div class="itl-launch-actions"><a class="itl-cta itl-cta-sm itl-eval-link" data-phase="diagnostic" href="#" target="_blank" rel="noopener noreferrer"><i class="fas fa-play"></i> Lancer l’évaluation</a><span class="itl-eval-missing">Le lien de l’évaluation sera bientôt disponible.</span></div></div>
+                      <div class="itl-side">
+                        <div class="itl-box"><h5>Mots à retenir</h5><div class="itl-words"><span>diagnostic</span><span>compétence</span><span>progrès</span></div></div>
+                        <div class="itl-box"><h5>Groupes de besoin</h5><p>Pour les élèves non lecteurs : bouton 🔊 sur chaque consigne. Un adulte peut lire à voix haute sans donner les réponses.</p></div>
+                        <div class="itl-box itl-tip"><h5>Astuce enseignant</h5><p>Prévoir les liens de classe à l’avance (onglet Diagnostic) : les élèves n’ont plus qu’à écrire leur prénom.</p></div>
+                      </div>
+                    </div>
+                  </details>
+<details class="itl-seance" style="--c: var(--itl-blue)">
+                    <summary>
+                      <div class="itl-num"><small>Séance</small><span>1</span></div>
+                      <div><div class="itl-stitle">Le clavier à dix doigts</div><div class="itl-sgoal">Placer ses mains et taper sans regarder. <span class="itl-crcn-chip">CRCN 3.1</span></div></div>
+                      <div class="itl-meta"><span class="itl-time">45 min</span><span class="itl-chev"><i class="fas fa-chevron-down"></i></span></div>
+                    </summary>
+                    <div class="itl-sbody">
+                      <div><ol class="itl-timeline">
+<li><b>Défi</b><em>5 min</em><br>Comparer : taper une phrase avec 2 doigts puis avec 10. Lequel est le plus efficace sur le long terme ?</li>
+<li><b>Position de repos</b><em>10 min</em><br>Doigts sur <kbd class="itl-k">Q</kbd><kbd class="itl-k">S</kbd><kbd class="itl-k">D</kbd><kbd class="itl-k">F</kbd> et <kbd class="itl-k">J</kbd><kbd class="itl-k">K</kbd><kbd class="itl-k">L</kbd><kbd class="itl-k">M</kbd>, pouces sur la barre d’espace. Trouver les petits reliefs sur F et J.</li>
+<li><b>Entraînement</b><em>25 min</em><br>Première leçon de <a class="itl-a" href="https://www.dactylocours.com" target="_blank" rel="noopener noreferrer">Dactylocours<i class="fas fa-arrow-up-right-from-square"></i></a> : la rangée de repos. Les copilotes vérifient la posture.</li>
+<li><b>Bilan</b><em>5 min</em><br>Chacun note sa vitesse dans son carnet de bord.</li>
+                      </ol></div>
+                      <div class="itl-side">
+                        <div class="itl-box"><h5>Mots à retenir</h5><div class="itl-words"><span>rangée de repos</span><span>index</span><span>barre d’espace</span><span>précision</span></div></div>
+                        <div class="itl-box"><h5>Groupes de besoin</h5><p>Groupe A : clavier avec gommettes de couleur par doigt. Groupe C : leçons suivantes en autonomie.</p></div>
+                        <div class="itl-box itl-tip"><h5>Astuce enseignant</h5><p>Cachez les mains avec une feuille posée sur le clavier pour les plus avancés : effet garanti !</p></div>
+                      </div>
+                    </div>
+                  </details>
+<details class="itl-seance" style="--c: var(--itl-pink)">
+                    <summary>
+                      <div class="itl-num"><small>Séance</small><span>2</span></div>
+                      <div><div class="itl-stitle">Mettre en forme un texte</div><div class="itl-sgoal">Écrire, corriger et présenter un texte. <span class="itl-crcn-chip">CRCN 3.1 · 3.3</span></div></div>
+                      <div class="itl-meta"><span class="itl-time">45 min</span><span class="itl-chev"><i class="fas fa-chevron-down"></i></span></div>
+                    </summary>
+                    <div class="itl-sbody">
+                      <div><ol class="itl-timeline">
+<li><b>Observation</b><em>5 min</em><br>Comparer deux affiches : l’une brute, l’autre mise en forme. Laquelle donne envie de lire ?</li>
+<li><b>Écrire</b><em>15 min</em><br>Rédiger 5 lignes « Ma recette préférée » dans LibreOffice Writer ou Word.</li>
+<li><b>Mettre en forme</b><em>15 min</em><br>Sélectionner, gras <kbd class="itl-k">Ctrl</kbd>+<kbd class="itl-k">G</kbd>, taille, couleur, alignement centré pour le titre, liste à puces pour les ingrédients.</li>
+<li><b>Corriger</b><em>10 min</em><br>Utiliser le correcteur : soulignement rouge, clic droit, choisir la bonne orthographe.</li>
+                      </ol></div>
+                      <div class="itl-side">
+                        <div class="itl-box"><h5>Mots à retenir</h5><div class="itl-words"><span>sélectionner</span><span>police</span><span>gras</span><span>aligner</span><span>correcteur</span></div></div>
+                        <div class="itl-box"><h5>Groupes de besoin</h5><p>Groupe A : texte déjà tapé, seulement la mise en forme. Groupe C : ajouter un tableau des quantités.</p></div>
+                        <div class="itl-box itl-tip"><h5>Astuce enseignant</h5><p>Insistez sur « je sélectionne d’abord, puis je choisis » : c’est la règle d’or de tous les logiciels.</p></div>
+                      </div>
+                    </div>
+                  </details>
+<details class="itl-seance" style="--c: var(--itl-mint)">
+                    <summary>
+                      <div class="itl-num"><small>Séance</small><span>3</span></div>
+                      <div><div class="itl-stitle">Mes dossiers bien organisés</div><div class="itl-sgoal">Créer, renommer, copier et retrouver des fichiers. <span class="itl-crcn-chip">CRCN 1.2 · 5.2 · 5.1</span></div></div>
+                      <div class="itl-meta"><span class="itl-time">45 min</span><span class="itl-chev"><i class="fas fa-chevron-down"></i></span></div>
+                    </summary>
+                    <div class="itl-sbody">
+                      <div><ol class="itl-timeline">
+<li><b>Le grand rangement</b><em>10 min</em><br>Une clé USB « en désordre » (15 fichiers) : comment s’y retrouver ?</li>
+<li><b>Créer l’arborescence</b><em>15 min</em><br>Dans l’Explorateur de fichiers : clic droit › Nouveau › Dossier : « Français », « Maths », « Images ». Renommer avec <kbd class="itl-k">F2</kbd>.</li>
+<li><b>Ranger</b><em>15 min</em><br>Glisser-déposer, copier <kbd class="itl-k">Ctrl</kbd>+<kbd class="itl-k">C</kbd> et coller <kbd class="itl-k">Ctrl</kbd>+<kbd class="itl-k">V</kbd>. Retrouver un fichier avec la recherche de l’Explorateur.</li>
+<li><b>Dépannage</b><em>5 min</em><br>« Je ne retrouve plus mon fichier » : la Corbeille et les fichiers récents.</li>
+                      </ol></div>
+                      <div class="itl-side">
+                        <div class="itl-box"><h5>Mots à retenir</h5><div class="itl-words"><span>dossier</span><span>fichier</span><span>renommer</span><span>copier</span><span>coller</span><span>Corbeille</span></div></div>
+                        <div class="itl-box"><h5>Groupes de besoin</h5><p>Groupe A : arborescence guidée sur fiche illustrée. Groupe C : sous-dossiers et déplacement vers l’ENT.</p></div>
+                        <div class="itl-box itl-tip"><h5>Astuce enseignant</h5><p>Faites dessiner l’arborescence sur papier avant de la créer : l’abstraction devient visible.</p></div>
+                      </div>
+                    </div>
+                  </details>
+<details class="itl-seance" style="--c: var(--itl-violet)">
+                    <summary>
+                      <div class="itl-num"><small>Séance</small><span>4</span></div>
+                      <div><div class="itl-stitle">Image et texte</div><div class="itl-sgoal">Illustrer un document en respectant le droit d’auteur. <span class="itl-crcn-chip">CRCN 3.2 · 3.3 · 2.4</span></div></div>
+                      <div class="itl-meta"><span class="itl-time">45 min</span><span class="itl-chev"><i class="fas fa-chevron-down"></i></span></div>
+                    </summary>
+                    <div class="itl-sbody">
+                      <div><ol class="itl-timeline">
+<li><b>Question</b><em>5 min</em><br>« Ai-je le droit de prendre n’importe quelle image sur Internet ? »</li>
+<li><b>Images libres</b><em>10 min</em><br>Chercher une image libre de droits (par exemple sur <a class="itl-a" href="https://commons.wikimedia.org" target="_blank" rel="noopener noreferrer">Wikimedia Commons<i class="fas fa-arrow-up-right-from-square"></i></a>) et noter l’auteur.</li>
+<li><b>Insérer</b><em>20 min</em><br>Insérer l’image dans le document de la séance 2, la redimensionner et ajouter une légende. Capture d’écran : <kbd class="itl-k">Windows</kbd>+<kbd class="itl-k">Maj</kbd>+<kbd class="itl-k">S</kbd>.</li>
+<li><b>Citer</b><em>10 min</em><br>Ajouter « Image : nom de l’auteur, source » sous l’illustration.</li>
+                      </ol></div>
+                      <div class="itl-side">
+                        <div class="itl-box"><h5>Mots à retenir</h5><div class="itl-words"><span>image</span><span>insérer</span><span>légende</span><span>droit d’auteur</span><span>source</span></div></div>
+                        <div class="itl-box"><h5>Groupes de besoin</h5><p>Groupe A : image fournie dans un dossier. Groupe C : affiche complète avec 2 images et un titre.</p></div>
+                        <div class="itl-box itl-tip"><h5>Astuce enseignant</h5><p>Faites le parallèle avec la bibliographie d’un livre : on dit toujours d’où vient ce qu’on utilise.</p></div>
+                      </div>
+                    </div>
+                  </details>
+<details class="itl-seance" style="--c: var(--itl-blue)">
+                    <summary>
+                      <div class="itl-num"><small>Séance</small><span>5</span></div>
+                      <div><div class="itl-stitle">Chercher comme un pro</div><div class="itl-sgoal">Formuler une requête et croiser les sources. <span class="itl-crcn-chip">CRCN 1.1</span></div></div>
+                      <div class="itl-meta"><span class="itl-time">45 min</span><span class="itl-chev"><i class="fas fa-chevron-down"></i></span></div>
+                    </summary>
+                    <div class="itl-sbody">
+                      <div><ol class="itl-timeline">
+<li><b>Mots-clés</b><em>10 min</em><br>Transformer une question en mots-clés : « Combien de temps vit une tortue ? » → tortue durée de vie.</li>
+<li><b>Enquête</b><em>20 min</em><br>Par binômes, 3 questions à résoudre avec <a class="itl-a" href="https://www.qwantjunior.com" target="_blank" rel="noopener noreferrer">Qwant Junior<i class="fas fa-arrow-up-right-from-square"></i></a> et <a class="itl-a" href="https://fr.vikidia.org" target="_blank" rel="noopener noreferrer">Vikidia<i class="fas fa-arrow-up-right-from-square"></i></a>, en notant la source de chaque réponse.</li>
+<li><b>Vrai ou faux ?</b><em>10 min</em><br>Comparer deux sites qui se contredisent. Utiliser la fiche « détective » du CE2 (qui ? quand ? d’autres sources ?). Lire un article de <a class="itl-a" href="https://www.1jour1actu.com" target="_blank" rel="noopener noreferrer">1jour1actu<i class="fas fa-arrow-up-right-from-square"></i></a>.</li>
+<li><b>Trace</b><em>5 min</em><br>Fiche méthode : 3 étapes pour bien chercher.</li>
+                      </ol></div>
+                      <div class="itl-side">
+                        <div class="itl-box"><h5>Mots à retenir</h5><div class="itl-words"><span>requête</span><span>mot-clé</span><span>source</span><span>fiable</span><span>croiser</span></div></div>
+                        <div class="itl-box"><h5>Groupes de besoin</h5><p>Groupe A : questions avec mots-clés suggérés. Groupe C : retrouver la date et l’auteur de chaque page.</p></div>
+                        <div class="itl-box itl-tip"><h5>Astuce enseignant</h5><p>Faites deviner quel site est une publicité déguisée : un excellent déclic critique.</p></div>
+                      </div>
+                    </div>
+                  </details>
+<details class="itl-seance" style="--c: var(--itl-yellow)">
+                    <summary>
+                      <div class="itl-num"><small>Séance</small><span>6</span></div>
+                      <div><div class="itl-stitle">Mon premier tableau</div><div class="itl-sgoal">Saisir et traiter des données dans un tableur. <span class="itl-crcn-chip">CRCN 1.3 · 1.2</span></div></div>
+                      <div class="itl-meta"><span class="itl-time">45 min</span><span class="itl-chev"><i class="fas fa-chevron-down"></i></span></div>
+                    </summary>
+                    <div class="itl-sbody">
+                      <div><ol class="itl-timeline">
+<li><b>Relevé</b><em>5 min</em><br>Les températures de la semaine relevées en classe (lien avec les maths : organisation et gestion de données).</li>
+<li><b>Saisie</b><em>15 min</em><br>Dans LibreOffice Calc : jours en colonne A, températures en colonne B. Notion de cellule (B3).</li>
+<li><b>Calculer</b><em>15 min</em><br>Taper =SOMME(B2:B6) puis =MOYENNE(B2:B6). Le tableur recalcule tout seul quand on change un nombre !</li>
+<li><b>Graphique</b><em>10 min</em><br>Insérer un diagramme en bâtons et lui donner un titre.</li>
+                      </ol></div>
+                      <div class="itl-side">
+                        <div class="itl-box"><h5>Mots à retenir</h5><div class="itl-words"><span>tableur</span><span>cellule</span><span>colonne</span><span>ligne</span><span>formule</span><span>graphique</span></div></div>
+                        <div class="itl-box"><h5>Groupes de besoin</h5><p>Groupe A : tableau prérempli, seulement les formules. Groupe C : comparer deux semaines.</p></div>
+                        <div class="itl-box itl-tip"><h5>Astuce enseignant</h5><p>Changez une valeur en direct au vidéoprojecteur : voir le graphique bouger fascine les élèves.</p></div>
+                      </div>
+                    </div>
+                  </details>
+<details class="itl-seance" style="--c: var(--itl-pink)">
+                    <summary>
+                      <div class="itl-num"><small>Séance</small><span>7</span></div>
+                      <div><div class="itl-stitle">Écrire un message, collaborer</div><div class="itl-sgoal">Communiquer poliment et travailler à plusieurs. <span class="itl-crcn-chip">CRCN 2.1 · 2.3 · 2.4</span></div></div>
+                      <div class="itl-meta"><span class="itl-time">45 min</span><span class="itl-chev"><i class="fas fa-chevron-down"></i></span></div>
+                    </summary>
+                    <div class="itl-sbody">
+                      <div><ol class="itl-timeline">
+<li><b>Les règles</b><em>10 min</em><br>Comparer deux messages : un impoli en majuscules, un poli. Construire ensemble les règles (formule de politesse, objet, signature).</li>
+<li><b>Messagerie de l’ENT</b><em>15 min</em><br>Écrire à l’enseignant(e) avec un objet clair et joindre le document de la séance 2 en pièce jointe 📎.</li>
+<li><b>Document à plusieurs</b><em>15 min</em><br>Dans l’ENT, chaque groupe complète une partie d’un document partagé « Notre classe ».</li>
+<li><b>Bilan</b><em>5 min</em><br>Qu’est-ce qui change quand on écrit à plusieurs ?</li>
+                      </ol></div>
+                      <div class="itl-side">
+                        <div class="itl-box"><h5>Mots à retenir</h5><div class="itl-words"><span>message</span><span>objet</span><span>pièce jointe</span><span>ENT</span><span>document partagé</span></div></div>
+                        <div class="itl-box"><h5>Groupes de besoin</h5><p>Groupe A : modèle de message à compléter. Groupe C : relire et améliorer le document partagé.</p></div>
+                        <div class="itl-box itl-tip"><h5>Astuce enseignant</h5><p>Rappelez qu’un message écrit peut être relu, transféré et conservé : on écrit comme si tout le monde allait le lire.</p></div>
+                      </div>
+                    </div>
+                  </details>
+<details class="itl-seance" style="--c: var(--itl-violet)">
+                    <summary>
+                      <div class="itl-num"><small>Séance</small><span>8</span></div>
+                      <div><div class="itl-stitle">Programmer avec Scratch</div><div class="itl-sgoal">Séquence, boucle et événement. <span class="itl-crcn-chip">CRCN 3.4</span></div></div>
+                      <div class="itl-meta"><span class="itl-time">45 min</span><span class="itl-chev"><i class="fas fa-chevron-down"></i></span></div>
+                    </summary>
+                    <div class="itl-sbody">
+                      <div><ol class="itl-timeline">
+<li><b>Débranché</b><em>10 min</em><br>Un élève-robot suit les instructions de la classe sur un quadrillage au sol. Que se passe-t-il si on se trompe d’ordre ?</li>
+<li><b>Découverte</b><em>10 min</em><br>Ouvrir <a class="itl-a" href="https://scratch.mit.edu" target="_blank" rel="noopener noreferrer">Scratch<i class="fas fa-arrow-up-right-from-square"></i></a> en français : lutin, scène, blocs, drapeau vert.</li>
+<li><b>Défi</b><em>20 min</em><br>Faire dessiner un carré au lutin, puis remplacer les 4 répétitions par un bloc « répéter 4 fois ».</li>
+<li><b>Débogage</b><em>5 min</em><br>Échanger les programmes : trouver et corriger le bug du voisin.</li>
+                      </ol></div>
+                      <div class="itl-side">
+                        <div class="itl-box"><h5>Mots à retenir</h5><div class="itl-words"><span>programme</span><span>algorithme</span><span>boucle</span><span>événement</span><span>bug</span></div></div>
+                        <div class="itl-box"><h5>Groupes de besoin</h5><p>Groupe A : blocs pré-sélectionnés sur une fiche. Groupe C : unité « Digit dash » d’<a class="itl-a" href="https://experience-cs.org/units" target="_blank" rel="noopener noreferrer">Experience CS<i class="fas fa-arrow-up-right-from-square"></i></a>.</p></div>
+                        <div class="itl-box itl-tip"><h5>Astuce enseignant</h5><p>Faites verbaliser l’algorithme avant de coder : « d’abord… ensuite… répéter… ».</p></div>
+                      </div>
+                    </div>
+                  </details>
+<details class="itl-seance" style="--c: #f43f5e">
+                    <summary>
+                      <div class="itl-num"><small>Séance</small><span>9</span></div>
+                      <div><div class="itl-stitle">Citoyen numérique</div><div class="itl-sgoal">Protéger ses comptes, ses données et les autres. <span class="itl-crcn-chip">CRCN 4.1 · 4.2 · 4.3 · 2.4</span></div></div>
+                      <div class="itl-meta"><span class="itl-time">45 min</span><span class="itl-chev"><i class="fas fa-chevron-down"></i></span></div>
+                    </summary>
+                    <div class="itl-sbody">
+                      <div><ol class="itl-timeline">
+<li><b>Mot de passe solide</b><em>10 min</em><br>Construire une phrase de passe : 3 mots + chiffre + symbole (Tortue!Verte-27). Pourquoi pas « 1234 » ?</li>
+<li><b>Situations</b><em>15 min</em><br>Débat sur des cas : un inconnu dans un jeu, une photo de la classe, un message méchant. Visionner un épisode de <a class="itl-a" href="https://www.vinzetlou.net" target="_blank" rel="noopener noreferrer">Vinz et Lou<i class="fas fa-arrow-up-right-from-square"></i></a>.</li>
+<li><b>Pix Junior</b><em>15 min</em><br>Une mission <a class="itl-a" href="https://junior.pix.fr" target="_blank" rel="noopener noreferrer">Pix Junior<i class="fas fa-arrow-up-right-from-square"></i></a> sur la protection et la sécurité.</li>
+<li><b>Engagement</b><em>5 min</em><br>Signer la charte de la classe et noter le <a class="itl-a" href="https://e-enfance.org" target="_blank" rel="noopener noreferrer">3018<i class="fas fa-arrow-up-right-from-square"></i></a>.</li>
+                      </ol></div>
+                      <div class="itl-side">
+                        <div class="itl-box"><h5>Mots à retenir</h5><div class="itl-words"><span>mot de passe</span><span>données personnelles</span><span>droit à l’image</span><span>cyberharcèlement</span><span>3018</span></div></div>
+                        <div class="itl-box"><h5>Groupes de besoin</h5><p>Groupe A : situations illustrées en BD. Groupe C : rédiger des conseils pour les CE2.</p></div>
+                        <div class="itl-box itl-tip"><h5>Astuce enseignant</h5><p>Ne jugez pas les usages des élèves : on cherche à ce qu’ils osent parler à un adulte.</p></div>
+                      </div>
+                    </div>
+                  </details>
+<details class="itl-seance" style="--c: var(--itl-mint)">
+                    <summary>
+                      <div class="itl-num"><small>Séance</small><span>10</span></div>
+                      <div><div class="itl-stitle">Évaluation finale et brevet</div><div class="itl-sgoal">Mesurer les progrès et les valoriser. <span class="itl-crcn-chip">CRCN Toutes</span></div></div>
+                      <div class="itl-meta"><span class="itl-time">45 min</span><span class="itl-chev"><i class="fas fa-chevron-down"></i></span></div>
+                    </summary>
+                    <div class="itl-sbody">
+                      <div><ol class="itl-timeline">
+<li><b>Évaluation en ligne</b><em>25 min</em><br>Lien « Évaluation finale » : mêmes compétences qu’en séance 0 avec des épreuves nouvelles, puis 3 défis experts. La feuille calcule les progrès.</li>
+<li><b>Mon carnet de bord</b><em>15 min</em><br>Chaque élève compare sa vitesse de frappe et ses compétences du début et de la fin.</li>
+<li><b>Remise des brevets</b><em>10 min</em><br>Remise du brevet « Pilote du numérique ». Les élèves du groupe C deviennent tuteurs pour la classe de CE2.</li>
+                      </ol><div class="itl-launch-actions"><a class="itl-cta itl-cta-sm itl-eval-link" data-phase="final" href="#" target="_blank" rel="noopener noreferrer"><i class="fas fa-play"></i> Lancer l’évaluation finale</a><span class="itl-eval-missing">Le lien de l’évaluation sera bientôt disponible.</span></div></div>
+                      <div class="itl-side">
+                        <div class="itl-box"><h5>Mots à retenir</h5><div class="itl-words"><span>progrès</span><span>brevet</span><span>tuteur</span></div></div>
+                        <div class="itl-box"><h5>Groupes de besoin</h5><p>Les élèves qui n’ont pas tout validé repartent avec 2 objectifs précis pour le CM2.</p></div>
+                        <div class="itl-box itl-tip"><h5>Astuce enseignant</h5><p>Affichez les progrès de la classe (sans noms) : la fierté collective motive tout le monde.</p></div>
+                      </div>
+                    </div>
+                  </details>
+                </div>
+              </section>
+
+              <!-- 4. Évaluation -->
+              <section class="itl-panel" id="itlQ4" role="tabpanel" aria-labelledby="itlC4">
+                <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-mint)"><i class="fas fa-list-check"></i></span> Grille de compétences CM1</h3>
+                <p class="itl-p" style="margin-bottom: 16px">
+                  En complément du diagnostic et de l’évaluation finale en ligne, l’enseignant(e) observe les productions pendant les séances.
+                  Les positionnements sont indicatifs : le niveau CRCN reste attribué par l’enseignant(e).
+                </p>
+                <div class="itl-table-wrap">
+                  <table class="itl-table">
+                    <thead><tr><th>CRCN</th><th>Je sais…</th><th class="c">Seul(e)</th><th class="c">Avec aide</th><th class="c">Pas encore</th></tr></thead>
+                    <tbody>
+                      <tr><td>1.1</td><td>formuler une requête et vérifier une information dans deux sources.</td><td class="c"><span class="itl-ring" style="--c:#22c55e"></span></td><td class="c"><span class="itl-ring" style="--c:#fbbf24"></span></td><td class="c"><span class="itl-ring" style="--c:#f43f5e"></span></td></tr>
+<tr><td>1.2</td><td>créer des dossiers, renommer, copier et retrouver mes fichiers.</td><td class="c"><span class="itl-ring" style="--c:#22c55e"></span></td><td class="c"><span class="itl-ring" style="--c:#fbbf24"></span></td><td class="c"><span class="itl-ring" style="--c:#f43f5e"></span></td></tr>
+<tr><td>1.3</td><td>saisir des données dans un tableur et calculer une somme.</td><td class="c"><span class="itl-ring" style="--c:#22c55e"></span></td><td class="c"><span class="itl-ring" style="--c:#fbbf24"></span></td><td class="c"><span class="itl-ring" style="--c:#f43f5e"></span></td></tr>
+<tr><td>2.1</td><td>écrire un message poli avec une pièce jointe.</td><td class="c"><span class="itl-ring" style="--c:#22c55e"></span></td><td class="c"><span class="itl-ring" style="--c:#fbbf24"></span></td><td class="c"><span class="itl-ring" style="--c:#f43f5e"></span></td></tr>
+<tr><td>2.3</td><td>contribuer à un document partagé.</td><td class="c"><span class="itl-ring" style="--c:#22c55e"></span></td><td class="c"><span class="itl-ring" style="--c:#fbbf24"></span></td><td class="c"><span class="itl-ring" style="--c:#f43f5e"></span></td></tr>
+<tr><td>3.1</td><td>taper à dix doigts et mettre en forme un texte.</td><td class="c"><span class="itl-ring" style="--c:#22c55e"></span></td><td class="c"><span class="itl-ring" style="--c:#fbbf24"></span></td><td class="c"><span class="itl-ring" style="--c:#f43f5e"></span></td></tr>
+<tr><td>3.2</td><td>insérer une image libre de droits et citer sa source.</td><td class="c"><span class="itl-ring" style="--c:#22c55e"></span></td><td class="c"><span class="itl-ring" style="--c:#fbbf24"></span></td><td class="c"><span class="itl-ring" style="--c:#f43f5e"></span></td></tr>
+<tr><td>3.4</td><td>écrire un programme avec une boucle et corriger un bug.</td><td class="c"><span class="itl-ring" style="--c:#22c55e"></span></td><td class="c"><span class="itl-ring" style="--c:#fbbf24"></span></td><td class="c"><span class="itl-ring" style="--c:#f43f5e"></span></td></tr>
+<tr><td>4.1</td><td>créer un mot de passe solide et le garder secret.</td><td class="c"><span class="itl-ring" style="--c:#22c55e"></span></td><td class="c"><span class="itl-ring" style="--c:#fbbf24"></span></td><td class="c"><span class="itl-ring" style="--c:#f43f5e"></span></td></tr>
+<tr><td>4.2</td><td>protéger mes données personnelles et respecter le droit à l’image.</td><td class="c"><span class="itl-ring" style="--c:#22c55e"></span></td><td class="c"><span class="itl-ring" style="--c:#fbbf24"></span></td><td class="c"><span class="itl-ring" style="--c:#f43f5e"></span></td></tr>
+<tr><td>4.3</td><td>faire des pauses et adopter une bonne posture.</td><td class="c"><span class="itl-ring" style="--c:#22c55e"></span></td><td class="c"><span class="itl-ring" style="--c:#fbbf24"></span></td><td class="c"><span class="itl-ring" style="--c:#f43f5e"></span></td></tr>
+<tr><td>5.1</td><td>réagir face à un petit problème technique.</td><td class="c"><span class="itl-ring" style="--c:#22c55e"></span></td><td class="c"><span class="itl-ring" style="--c:#fbbf24"></span></td><td class="c"><span class="itl-ring" style="--c:#f43f5e"></span></td></tr>
+<tr><td>5.2</td><td>utiliser la souris, le clavier et les fenêtres avec aisance.</td><td class="c"><span class="itl-ring" style="--c:#22c55e"></span></td><td class="c"><span class="itl-ring" style="--c:#fbbf24"></span></td><td class="c"><span class="itl-ring" style="--c:#f43f5e"></span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="itl-legend">
+                  <span><span class="itl-ring" style="--c:#22c55e"></span> Acquis</span>
+                  <span><span class="itl-ring" style="--c:#fbbf24"></span> En cours d’acquisition</span>
+                  <span><span class="itl-ring" style="--c:#f43f5e"></span> À retravailler</span>
+                </div>
+
+                <div class="itl-permis">
+                  <div class="medal"><i class="fas fa-plane-departure"></i></div>
+                  <div>
+                    <h4>Le brevet de « Pilote du numérique »</h4>
+                    <p class="itl-p">Remis en séance 10 après l’évaluation finale en ligne. Celle-ci mesure les mêmes compétences que le diagnostic avec des épreuves entièrement nouvelles (pas de « par cœur »), à difficulté égale : la feuille de synthèse montre donc des progrès fiables. Elle se termine par <strong>3 défis experts</strong> (copier-coller au clavier, tableur, mise en forme, droit d’auteur, boucle de programmation), notés à part pour repérer les élèves qui dépassent les attendus.</p>
+                    <div class="itl-launch-actions" style="margin-top:12px">
+                      <a class="itl-cta itl-cta-sm itl-eval-link" data-phase="final" href="#" target="_blank" rel="noopener noreferrer"><i class="fas fa-flag-checkered"></i> Lancer l’évaluation finale</a>
+                      <span class="itl-eval-missing">Le lien de l’évaluation sera bientôt disponible.</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 5. Ressources -->
+              <section class="itl-panel" id="itlQ5" role="tabpanel" aria-labelledby="itlC5">
+                <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-yellow)"><i class="fas fa-keyboard"></i></span> Apprendre à taper au clavier</h3>
+                <div class="itl-res-grid">
+                  <a class="itl-res" style="--c: var(--itl-yellow)" href="https://www.dactylocours.com" target="_blank" rel="noopener noreferrer"><div class="ic"><i class="fas fa-keyboard"></i></div><div><b>Dactylocours <span class="itl-tag">Gratuit</span></b><small>dactylocours.com</small><span>Cours de dactylographie en 27 leçons pour clavier AZERTY, avec classe virtuelle.</span></div><i class="fas fa-arrow-up-right-from-square go"></i></a>
+                  <a class="itl-res" style="--c: var(--itl-mint)" href="https://agilefingers.com/fr" target="_blank" rel="noopener noreferrer"><div class="ic"><i class="fas fa-hand"></i></div><div><b>AgileFingers</b><small>agilefingers.com/fr</small><span>Entraînement à dix doigts en français, jeux et classes pour les écoles (site avec publicité).</span></div><i class="fas fa-arrow-up-right-from-square go"></i></a>
+                  <a class="itl-res" style="--c: var(--itl-blue)" href="https://www.typingclub.com" target="_blank" rel="noopener noreferrer"><div class="ic"><i class="fas fa-gamepad"></i></div><div><b>TypingClub</b><small>typingclub.com</small><span>Leçons gratuites avec mains virtuelles et jeux.</span></div><i class="fas fa-arrow-up-right-from-square go"></i></a>
+                </div>
+                <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-violet)"><i class="fas fa-rocket"></i></span> Compétences numériques &amp; programmation</h3>
+                <div class="itl-res-grid">
+                  <a class="itl-res" style="--c: var(--itl-violet)" href="https://junior.pix.fr" target="_blank" rel="noopener noreferrer"><div class="ic"><i class="fas fa-rocket"></i></div><div><b>Pix Junior <span class="itl-tag">CM1-CM2</span></b><small>junior.pix.fr</small><span>Missions officielles de l’Éducation nationale.</span></div><i class="fas fa-arrow-up-right-from-square go"></i></a>
+                  <a class="itl-res" style="--c: var(--itl-orange)" href="https://scratch.mit.edu" target="_blank" rel="noopener noreferrer"><div class="ic"><i class="fas fa-cat"></i></div><div><b>Scratch</b><small>scratch.mit.edu</small><span>Programmer des histoires et des jeux avec des blocs.</span></div><i class="fas fa-arrow-up-right-from-square go"></i></a>
+                  <a class="itl-res" style="--c: var(--itl-pink)" href="https://castor-informatique.fr" target="_blank" rel="noopener noreferrer"><div class="ic"><i class="fas fa-trophy"></i></div><div><b>Concours Castor <span class="itl-tag">Dès le CM1</span></b><small>castor-informatique.fr</small><span>Concours gratuit de découverte de l’informatique, en novembre-décembre.</span></div><i class="fas fa-arrow-up-right-from-square go"></i></a>
+                  <a class="itl-res" style="--c: var(--itl-blue)" href="https://experience-cs.org/units" target="_blank" rel="noopener noreferrer"><div class="ic"><i class="fas fa-flask"></i></div><div><b>Experience CS <span class="itl-tag">EN</span></b><small>experience-cs.org</small><span>Unités Scratch gratuites liées aux matières (site en anglais).</span></div><i class="fas fa-arrow-up-right-from-square go"></i></a>
+                </div>
+                <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-blue)"><i class="fas fa-book"></i></span> Chercher &amp; vérifier</h3>
+                <div class="itl-res-grid">
+                  <a class="itl-res" style="--c: var(--itl-blue)" href="https://fr.vikidia.org" target="_blank" rel="noopener noreferrer"><div class="ic"><i class="fas fa-book-atlas"></i></div><div><b>Vikidia <span class="itl-tag">8-13 ans</span></b><small>fr.vikidia.org</small><span>L’encyclopédie des 8-13 ans.</span></div><i class="fas fa-arrow-up-right-from-square go"></i></a>
+                  <a class="itl-res" style="--c: var(--itl-mint)" href="https://www.qwantjunior.com" target="_blank" rel="noopener noreferrer"><div class="ic"><i class="fas fa-magnifying-glass"></i></div><div><b>Qwant Junior</b><small>qwantjunior.com</small><span>Moteur de recherche filtré pour les 6-12 ans.</span></div><i class="fas fa-arrow-up-right-from-square go"></i></a>
+                  <a class="itl-res" style="--c: #22d3ee" href="https://www.1jour1actu.com" target="_blank" rel="noopener noreferrer"><div class="ic"><i class="fas fa-newspaper"></i></div><div><b>1jour1actu</b><small>1jour1actu.com</small><span>L’actualité expliquée aux enfants.</span></div><i class="fas fa-arrow-up-right-from-square go"></i></a>
+                  <a class="itl-res" style="--c: var(--itl-violet)" href="https://www.clemi.fr" target="_blank" rel="noopener noreferrer"><div class="ic"><i class="fas fa-tower-broadcast"></i></div><div><b>CLEMI</b><small>clemi.fr</small><span>Éducation aux médias et à l’information.</span></div><i class="fas fa-arrow-up-right-from-square go"></i></a>
+                </div>
+                <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-mint)"><i class="fas fa-toolbox"></i></span> Logiciels gratuits</h3>
+                <div class="itl-res-grid">
+                  <a class="itl-res" style="--c: var(--itl-blue)" href="https://www.libreoffice.org/download/download-libreoffice/" target="_blank" rel="noopener noreferrer"><div class="ic"><i class="fas fa-file-pen"></i></div><div><b>LibreOffice</b><small>libreoffice.org</small><span>Writer (séance 2) et Calc (séance 6), gratuits.</span></div><i class="fas fa-arrow-up-right-from-square go"></i></a>
+                  <a class="itl-res" style="--c: var(--itl-orange)" href="https://www.vinzetlou.net" target="_blank" rel="noopener noreferrer"><div class="ic"><i class="fas fa-tv"></i></div><div><b>Vinz et Lou</b><small>vinzetlou.net</small><span>Dessins animés sur les bons usages d’Internet (séance 9).</span></div><i class="fas fa-arrow-up-right-from-square go"></i></a>
+                </div>
+                <div class="itl-alert">
+                  <div class="big">3018</div>
+                  <p><strong>Numéro national gratuit et anonyme</strong> contre le cyberharcèlement et les violences numériques. Aussi joignable sur <a href="https://e-enfance.org" target="_blank" rel="noopener noreferrer" style="color:#fda4af">e-enfance.org</a>.</p>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- ===================== VUE CODEURS ===================== -->
+          <div class="itl-view itl-scroll" data-view="code">
+            <div class="itl-hero">
+              <div class="itl-pixels" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <div>
+                <div class="itl-kicker"><b>Option</b> CE2 → CM2 · Gratuit · Pour aller plus loin</div>
+                <h2 class="itl-title" id="itlCodeTitle">Le coin des codeurs</h2>
+                <p class="itl-sub">
+                  Pour les élèves qui veulent créer : des jeux et des histoires avec Scratch, des projets liés aux matières avec Experience CS,
+                  des concours et même un premier vrai site web.
+                </p>
+              </div>
+              <div class="itl-mascot " aria-hidden="true">
+                <span class="itl-bubble">Salut, moi c’est Pixel !</span>
+                <svg viewBox="0 0 160 160">
+                  <line x1="80" y1="22" x2="80" y2="6" stroke="#6ee7c5" stroke-width="4" stroke-linecap="round"/>
+                  <circle cx="80" cy="6" r="7" fill="#fbbf24"/>
+                  <rect x="22" y="22" width="116" height="92" rx="26" fill="url(#itlBodyG)"/>
+                  <rect x="34" y="34" width="92" height="66" rx="18" fill="url(#itlScreenG)"/>
+                  <rect class="itl-eye" x="54" y="52" width="14" height="20" rx="7" fill="#6ee7c5"/>
+                  <rect class="itl-eye" x="92" y="52" width="14" height="20" rx="7" fill="#6ee7c5"/>
+                  <path d="M64 82 Q80 94 96 82" stroke="#fbbf24" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <circle cx="46" cy="82" r="5" fill="#f472b6" opacity=".7"/>
+                  <circle cx="114" cy="82" r="5" fill="#f472b6" opacity=".7"/>
+                  <rect x="66" y="114" width="28" height="12" rx="4" fill="#41ba96"/>
+                  <rect x="40" y="124" width="80" height="22" rx="11" fill="#a78bfa"/>
+                  <circle cx="62" cy="135" r="4" fill="#fff" opacity=".85"/><circle cx="80" cy="135" r="4" fill="#fff" opacity=".85"/><circle cx="98" cy="135" r="4" fill="#fff" opacity=".85"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="itl-body itl-body-flow">
+              <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-yellow)"><i class="fas fa-stairs"></i></span> Un parcours en 3 marches</h3>
+              <div class="itl-ladder">
+                <div class="itl-rung" style="--c: var(--itl-yellow)"><span class="n">1</span><b>Penser comme un ordinateur</b><span>Activités débranchées, robot sur quadrillage, Code.org, concours Castor.</span></div>
+                <div class="itl-rung" style="--c: var(--itl-mint)"><span class="n">2</span><b>Créer avec des blocs</b><span>Scratch et unités Experience CS : histoires, jeux, quiz.</span></div>
+                <div class="itl-rung" style="--c: var(--itl-violet)"><span class="n">3</span><b>Publier sur le Web</b><span>Écrire une page HTML, puis la mettre en ligne avec un adulte.</span></div>
+              </div>
+
+              <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-blue)"><i class="fas fa-flask"></i></span> Experience CS</h3>
+              <div class="itl-feature" style="--c: var(--itl-blue)">
+                <div>
+                  <p class="itl-p">
+                    Un <strong>programme d’informatique gratuit</strong> de la Raspberry Pi Foundation, intégré aux autres matières :
+                    chaque unité de 6 à 8 leçons fait construire un projet Scratch. Il est conçu pour les « grades » 3 à 8 du système américain.
+                    Le grade 3 correspond à peu près au CE2, le grade 4 au CM1 et le grade 5 au CM2.
+                    <strong>Le site est en anglais</strong> : l’enseignant(e) peut traduire les consignes, et Scratch fonctionne en français.
+                  </p>
+                  <a class="itl-cta itl-cta-sm" href="https://experience-cs.org/units" target="_blank" rel="noopener noreferrer" style="margin-top:14px"><i class="fas fa-arrow-up-right-from-square"></i> Voir toutes les unités</a>
+                </div>
+                <div class="itl-units">
+                  <div class="itl-unit-col"><span class="itl-badge b-ce2">≈ CE2 · Grade 3</span>
+                    <div class="itl-unit"><b>Like, literally?</b><span>Animer une expression imagée.</span></div>
+                    <div class="itl-unit"><b>Picture this!</b><span>Art et mots interactifs.</span></div>
+                    <div class="itl-unit"><b>Weather watchers</b><span>Graphiques météo interactifs.</span></div>
+                  </div>
+                  <div class="itl-unit-col"><span class="itl-badge b-cm1">≈ CM1 · Grade 4</span>
+                    <div class="itl-unit"><b>Logic and lore</b><span>Un héros et un jeu de survie.</span></div>
+                    <div class="itl-unit"><b>Digit dash</b><span>Jeu de poursuite avec scores et multiplicateurs.</span></div>
+                    <div class="itl-unit"><b>The me project</b><span>Mon histoire animée dans Scratch.</span></div>
+                  </div>
+                  <div class="itl-unit-col"><span class="itl-badge b-code">≈ CM2 · Grade 5</span>
+                    <div class="itl-unit"><b>What are the odds?</b><span>Un prédicteur oui/non à tester.</span></div>
+                    <div class="itl-unit"><b>How to program a mystery</b><span>Une histoire à énigmes.</span></div>
+                    <div class="itl-unit"><b>Taking a tour</b><span>Un quiz sur un lieu.</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-mint)"><i class="fas fa-puzzle-piece"></i></span> Programmer avec des blocs</h3>
+              <div class="itl-res-grid">
+                <a class="itl-res" style="--c: var(--itl-orange)" href="https://scratch.mit.edu" target="_blank" rel="noopener noreferrer"><div class="ic"><i class="fas fa-cat"></i></div><div><b>Scratch</b><small>scratch.mit.edu</small><span>Créer des histoires, des jeux et des animations. Fonctionne en français.</span></div><i class="fas fa-arrow-up-right-from-square go"></i></a>
+                <a class="itl-res" style="--c: var(--itl-pink)" href="https://code.org" target="_blank" rel="noopener noreferrer"><div class="ic"><i class="fas fa-code"></i></div><div><b>Code.org</b><small>code.org</small><span>Parcours progressifs en français, avec des activités débranchées.</span></div><i class="fas fa-arrow-up-right-from-square go"></i></a>
+                <a class="itl-res" style="--c: var(--itl-blue)" href="https://experience-cs.org/units" target="_blank" rel="noopener noreferrer"><div class="ic"><i class="fas fa-flask"></i></div><div><b>Experience CS <span class="itl-tag">EN</span></b><small>experience-cs.org</small><span>Unités Scratch gratuites liées aux matières.</span></div><i class="fas fa-arrow-up-right-from-square go"></i></a>
+              </div>
+
+              <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-pink)"><i class="fas fa-trophy"></i></span> Les concours</h3>
+              <div class="itl-res-grid">
+                <a class="itl-res" style="--c: var(--itl-pink)" href="https://castor-informatique.fr" target="_blank" rel="noopener noreferrer"><div class="ic"><i class="fas fa-trophy"></i></div><div><b>Castor informatique <span class="itl-tag">Dès le CM1</span></b><small>castor-informatique.fr</small><span>Gratuit, sans prérequis, en salle informatique. Chaque année en novembre et décembre.</span></div><i class="fas fa-arrow-up-right-from-square go"></i></a>
+                <a class="itl-res" style="--c: var(--itl-violet)" href="https://algorea.org" target="_blank" rel="noopener noreferrer"><div class="ic"><i class="fas fa-medal"></i></div><div><b>Algoréa <span class="itl-tag">Dès le CM1</span></b><small>algorea.org</small><span>La suite du Castor à partir de janvier : programmation en Blockly, Scratch ou Python.</span></div><i class="fas fa-arrow-up-right-from-square go"></i></a>
+              </div>
+
+              <h3 class="itl-h3"><span class="dot" style="--c: var(--itl-violet)"><i class="fas fa-globe"></i></span> Mon premier site web</h3>
+              <p class="itl-p" style="margin-bottom:16px">
+                Une mini-séquence de 4 séances. Les élèves écrivent leur page sur l’ordinateur de l’école avec le Bloc-notes, sans compte ni installation.
+                Un adulte la publie ensuite sur <strong>GitHub Pages</strong>, un hébergement gratuit.
+              </p>
+              <div class="itl-web">
+                <div class="itl-web-steps">
+                  <div class="itl-wstep" style="--c: var(--itl-yellow)"><span class="n">1</span><div><b>J’écris ma page</b><span>Ouvrir le Bloc-notes, recopier le modèle, puis <kbd class="itl-k">Fichier</kbd> › <kbd class="itl-k">Enregistrer sous</kbd> : <code>index.html</code>.</span></div></div>
+                  <div class="itl-wstep" style="--c: var(--itl-mint)"><span class="n">2</span><div><b>Je la regarde</b><span>Double-cliquer sur <code>index.html</code> : elle s’ouvre dans le navigateur. Je modifie, j’enregistre, j’actualise avec <kbd class="itl-k">F5</kbd>.</span></div></div>
+                  <div class="itl-wstep" style="--c: var(--itl-pink)"><span class="n">3</span><div><b>Je l’embellis</b><span>Ajouter un titre, une liste, un lien vers Vikidia et une couleur de fond.</span></div></div>
+                  <div class="itl-wstep" style="--c: var(--itl-violet)"><span class="n">4</span><div><b>L’adulte publie</b><span>Le compte GitHub de l’enseignant(e) ou d’un parent héberge le site de la classe : chaque élève a sa page.</span></div></div>
+                </div>
+                <div class="itl-codebox">
+                  <div class="itl-codebar"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span><span>index.html — Bloc-notes</span></div>
+<pre><code><span class="t">&lt;!DOCTYPE html&gt;</span>
+<span class="t">&lt;html</span> <span class="a">lang</span>=<span class="s">"fr"</span><span class="t">&gt;</span>
+<span class="t">&lt;head&gt;</span>
+  <span class="t">&lt;meta</span> <span class="a">charset</span>=<span class="s">"UTF-8"</span><span class="t">&gt;</span>
+  <span class="t">&lt;title&gt;</span>La page de Léa<span class="t">&lt;/title&gt;</span>
+<span class="t">&lt;/head&gt;</span>
+<span class="t">&lt;body</span> <span class="a">style</span>=<span class="s">"background:#fef3c7"</span><span class="t">&gt;</span>
+  <span class="t">&lt;h1&gt;</span>Mes animaux préférés 🐢<span class="t">&lt;/h1&gt;</span>
+  <span class="t">&lt;ul&gt;</span>
+    <span class="t">&lt;li&gt;</span>La tortue<span class="t">&lt;/li&gt;</span>
+    <span class="t">&lt;li&gt;</span>Le renard<span class="t">&lt;/li&gt;</span>
+  <span class="t">&lt;/ul&gt;</span>
+  <span class="t">&lt;a</span> <span class="a">href</span>=<span class="s">"https://fr.vikidia.org"</span><span class="t">&gt;</span>Vikidia<span class="t">&lt;/a&gt;</span>
+<span class="t">&lt;/body&gt;</span>
+<span class="t">&lt;/html&gt;</span></code></pre>
+                </div>
+              </div>
+
+              <div class="itl-grid" style="margin-top:16px">
+                <div class="itl-card" style="--c: var(--itl-blue)"><div class="ic"><i class="fab fa-github"></i></div><h4>Pour l’adulte : publier</h4>
+                  <p>Créer un dépôt, déposer les fichiers <code>index.html</code>, puis activer Pages dans les réglages du dépôt. Le site est en ligne à l’adresse <code>compte.github.io/depot</code>.
+                    <a class="itl-a" href="https://docs.github.com/fr/pages/quickstart" target="_blank" rel="noopener noreferrer">Guide officiel GitHub Pages<i class="fas fa-arrow-up-right-from-square"></i></a></p></div>
+                <div class="itl-card" style="--c: #f43f5e"><div class="ic"><i class="fas fa-user-shield"></i></div><h4>Règles de sécurité</h4>
+                  <ul><li>GitHub est réservé aux plus de 13 ans : c’est l’adulte qui publie.</li><li>Prénom seulement : jamais de nom, d’adresse ni d’école.</li><li>Pas de photo d’enfant reconnaissable.</li><li>Tout ce qui est publié est visible par tous.</li></ul></div>
+                <div class="itl-card" style="--c: var(--itl-mint)"><div class="ic"><i class="fas fa-compass"></i></div><h4>Lien avec le CRCN</h4>
+                  <p>3.4 Programmer · 3.2 Développer des documents multimédia · 2.2 Partager et publier · 4.2 Protéger les données personnelles.</p></div>
+              </div>
+
+              <div class="itl-foot">
+                <span>Le coin des codeurs · greenleyf.com</span>
+                <span>Liens vérifiés en décembre 2026</span>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </div>
 
     <script>
-      /* Popup « IT Lessons » : s'ouvre sur #it-lessons, se ferme sans toucher au reste du site */
+      /* =====================================================================
+         Popup « IT Lessons »
+         #it-lessons        → accueil
+         #it-lessons/ce2    → séquence CE2
+         #it-lessons/cm1    → séquence CM1 (+ évaluation en ligne)
+         #it-lessons/code   → coin des codeurs
+         ===================================================================== */
       (function () {
-        var HASH = "#it-lessons";
+        /* ▼▼▼ À CONFIGURER : collez ici l’URL de l’application Web Apps Script (se termine par /exec) ▼▼▼ */
+        var EVAL_URL = "https://script.google.com/macros/s/AKfycbwYU58MsOLBmz-Yl-rlsfAfvY8J8eEm_ke2eKSFvExDNTdl7tBsUR47ewS2r1Zzwmpu/exec";
+        /* ▲▲▲ ------------------------------------------------------------------------------------ ▲▲▲ */
+
+        var BASE = "#it-lessons";
+        var ROUTES = { "": "hub", "/ce2": "ce2", "/cm1": "cm1", "/code": "code" };
+        var TITLES = { hub: "itlHubTitle", ce2: "itlTitle", cm1: "itlCm1Title", code: "itlCodeTitle" };
+
         var overlay = document.getElementById("itlOverlay");
         if (!overlay) return;
         var closeBtn = overlay.querySelector(".itl-close");
         var printBtn = overlay.querySelector(".itl-print");
-        var body = overlay.querySelector(".itl-body");
-        var tabs = Array.prototype.slice.call(overlay.querySelectorAll(".itl-tab"));
+        var views = Array.prototype.slice.call(overlay.querySelectorAll(".itl-view"));
         var lastFocus = null;
 
+        function route() {
+          var h = location.hash;
+          if (h.indexOf(BASE) !== 0) return null;
+          var rest = h.slice(BASE.length);
+          if (rest !== "" && rest.charAt(0) !== "/") return null;
+          return ROUTES.hasOwnProperty(rest) ? ROUTES[rest] : "hub";
+        }
         function isOpen() { return overlay.classList.contains("is-open"); }
+
+        function showView(name) {
+          overlay.setAttribute("data-view", name);
+          overlay.setAttribute("aria-labelledby", TITLES[name]);
+          views.forEach(function (v) {
+            var on = v.getAttribute("data-view") === name;
+            v.classList.toggle("is-active", on);
+            if (on) {
+              v.scrollTop = 0;
+              var b = v.querySelector(".itl-body"); if (b && !v.classList.contains("itl-scroll")) b.scrollTop = 0;
+            }
+          });
+        }
 
         function openModal() {
           if (isOpen()) return;
@@ -2958,20 +3904,18 @@
           requestAnimationFrame(function () { overlay.classList.add("is-open"); });
           setTimeout(function () { closeBtn.focus({ preventScroll: true }); }, 120);
         }
-
         function closeModal(clearHash) {
           if (!isOpen()) return;
           overlay.classList.remove("is-open");
           overlay.setAttribute("aria-hidden", "true");
           document.documentElement.classList.remove("itl-lock");
-          if (clearHash !== false && location.hash === HASH) {
-            history.replaceState(null, "", location.pathname + location.search);
-          }
+          if (clearHash !== false && route()) history.replaceState(null, "", location.pathname + location.search);
           if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
         }
-
-        function sync() { if (location.hash === HASH) openModal(); else closeModal(false); }
-
+        function sync() {
+          var v = route();
+          if (v) { showView(v); openModal(); } else closeModal(false);
+        }
         window.addEventListener("hashchange", sync);
         sync();
 
@@ -2979,14 +3923,15 @@
         overlay.addEventListener("mousedown", function (e) {
           if (e.target === overlay || e.target.classList.contains("itl-aurora")) closeModal();
         });
+        overlay.querySelector(".itl-back").addEventListener("click", function (e) { e.preventDefault(); location.hash = BASE; });
 
-        // Clavier : Échap pour fermer, Tab reste dans la popup
         document.addEventListener("keydown", function (e) {
           if (!isOpen()) return;
           if (e.key === "Escape") { closeModal(); return; }
           if (e.key === "Tab") {
-            var f = overlay.querySelectorAll('button:not([tabindex="-1"]), a[href], summary');
-            var list = Array.prototype.filter.call(f, function (el) { return el.offsetParent !== null; });
+            var list = Array.prototype.filter.call(
+              overlay.querySelectorAll('button:not([tabindex="-1"]), a[href], summary, input, select'),
+              function (el) { return el.offsetParent !== null; });
             if (!list.length) return;
             var first = list[0], last = list[list.length - 1];
             if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -2994,45 +3939,83 @@
           }
         });
 
-        // Onglets
-        function selectTab(tab) {
-          tabs.forEach(function (t) {
-            var on = t === tab;
-            t.setAttribute("aria-selected", on ? "true" : "false");
-            t.tabIndex = on ? 0 : -1;
-            document.getElementById(t.getAttribute("aria-controls")).classList.toggle("is-active", on);
+        // Onglets (un groupe par vue)
+        Array.prototype.forEach.call(overlay.querySelectorAll(".itl-tabs"), function (group) {
+          var tabs = Array.prototype.slice.call(group.querySelectorAll(".itl-tab"));
+          var view = group.closest(".itl-view");
+          function select(tab) {
+            tabs.forEach(function (t) {
+              var on = t === tab;
+              t.setAttribute("aria-selected", on ? "true" : "false");
+              t.tabIndex = on ? 0 : -1;
+              document.getElementById(t.getAttribute("aria-controls")).classList.toggle("is-active", on);
+            });
+            var body = view.querySelector(".itl-body"); if (body) body.scrollTop = 0;
+          }
+          tabs.forEach(function (t, i) {
+            t.addEventListener("click", function () { select(t); });
+            t.addEventListener("keydown", function (e) {
+              var n = null;
+              if (e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
+              if (e.key === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
+              if (n) { e.preventDefault(); select(n); n.focus(); }
+            });
           });
-          body.scrollTop = 0;
+        });
+
+        // Une seule séance ouverte à la fois (par séquence)
+        Array.prototype.forEach.call(overlay.querySelectorAll(".itl-seances"), function (box) {
+          var list = box.querySelectorAll(".itl-seance");
+          Array.prototype.forEach.call(list, function (d) {
+            d.addEventListener("toggle", function () {
+              if (!d.open || document.documentElement.classList.contains("itl-printing")) return;
+              Array.prototype.forEach.call(list, function (o) { if (o !== d) o.open = false; });
+            });
+          });
+        });
+
+        // Liens vers l’évaluation Apps Script
+        function evalUrl(params) {
+          if (!EVAL_URL) return "";
+          var q = Object.keys(params).filter(function (k) { return params[k]; })
+            .map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]); }).join("&");
+          return EVAL_URL + (q ? (EVAL_URL.indexOf("?") > -1 ? "&" : "?") + q : "");
         }
-        tabs.forEach(function (t, i) {
-          t.addEventListener("click", function () { selectTab(t); });
-          t.addEventListener("keydown", function (e) {
-            var n = null;
-            if (e.key === "ArrowRight") n = tabs[(i + 1) % tabs.length];
-            if (e.key === "ArrowLeft") n = tabs[(i - 1 + tabs.length) % tabs.length];
-            if (n) { e.preventDefault(); selectTab(n); n.focus(); }
-          });
+        if (!EVAL_URL) overlay.classList.add("itl-no-eval");
+        Array.prototype.forEach.call(overlay.querySelectorAll(".itl-eval-link"), function (a) {
+          a.href = evalUrl({ phase: a.getAttribute("data-phase") === "final" ? "final" : "" }) || "#";
         });
 
-        // Une seule séance ouverte à la fois
-        var seances = overlay.querySelectorAll(".itl-seance");
-        Array.prototype.forEach.call(seances, function (d) {
-          d.addEventListener("toggle", function () {
-            if (!d.open || document.documentElement.classList.contains("itl-printing")) return;
-            Array.prototype.forEach.call(seances, function (o) { if (o !== d) o.open = false; });
+        // Générateur de lien de classe
+        var gC = document.getElementById("itlGenClasse"), gE = document.getElementById("itlGenEcole"),
+            gP = document.getElementById("itlGenPhase"), gO = document.getElementById("itlGenOut"), gB = document.getElementById("itlGenCopy");
+        function gen() {
+          gO.value = EVAL_URL
+            ? evalUrl({ classe: gC.value.trim(), ecole: gE.value.trim(), phase: gP.value === "final" ? "final" : "" })
+            : "Le lien sera disponible dès que l’évaluation sera en ligne.";
+        }
+        if (gO) {
+          [gC, gE, gP].forEach(function (el) { el.addEventListener("input", gen); el.addEventListener("change", gen); });
+          gen();
+          gB.addEventListener("click", function () {
+            if (!EVAL_URL) return;
+            var done = function () { gB.innerHTML = '<i class="fas fa-check"></i> Copié !'; setTimeout(function () { gB.innerHTML = '<i class="fas fa-copy"></i> Copier'; }, 1800); };
+            if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(gO.value).then(done, function () { gO.select(); document.execCommand("copy"); done(); });
+            else { gO.select(); document.execCommand("copy"); done(); }
           });
-        });
+        }
 
-        // Impression de toute la séquence
+        // Impression de la vue affichée
         var openedBefore = [];
         function beforePrint() {
           document.documentElement.classList.add("itl-printing");
-          openedBefore = Array.prototype.map.call(seances, function (d) { return d.open; });
-          Array.prototype.forEach.call(seances, function (d) { d.open = true; });
+          var all = overlay.querySelectorAll(".itl-view.is-active .itl-seance");
+          openedBefore = Array.prototype.map.call(all, function (d) { return [d, d.open]; });
+          Array.prototype.forEach.call(all, function (d) { d.open = true; });
         }
         function afterPrint() {
           if (!document.documentElement.classList.contains("itl-printing")) return;
-          Array.prototype.forEach.call(seances, function (d, i) { d.open = openedBefore[i]; });
+          openedBefore.forEach(function (p) { p[0].open = p[1]; });
           document.documentElement.classList.remove("itl-printing");
         }
         printBtn.addEventListener("click", function () { beforePrint(); window.print(); });
